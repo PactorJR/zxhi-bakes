@@ -1,0 +1,1317 @@
+@import 'tailwindcss';
+
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+@source '../../storage/framework/views/*.php';
+@source '../**/*.blade.php';
+@source '../**/*.js';
+
+@theme {
+    --font-sans: 'Fredoka', ui-sans-serif, system-ui, sans-serif;
+    --font-display: 'Baloo 2', 'Fredoka', ui-sans-serif, system-ui, sans-serif;
+
+    --color-zb-cream: #FFF5D2;
+    --color-zb-lemon: #FDDE36;
+    --color-zb-blue: #2299D1;
+    --color-zb-blue-deep: #156085;
+    --color-zb-cocoa: #6E340F;
+    --color-zb-cocoa-dark: #442B1D;
+    --color-zb-ink: #442B1D;
+    --color-zb-muted: #745F50;
+    --color-zb-line: #EBDCC2;
+    --color-zb-ice: #DFF1F6;
+    --color-zb-caramel: #DBAC6D;
+    --color-zb-paper: #FFFCF5;
+    --color-zb-bg: #FFF9E7;
+    --color-zb-loss: #C24632;
+}
+
+:root {
+    --zb-cream: #FFF5D2;
+    --zb-lemon: #FDDE36;
+    --zb-blue: #2299D1;
+    --zb-blue-deep: #156085;
+    --zb-cocoa: #6E340F;
+    --zb-ink: #442B1D;
+    --zb-muted: #745F50;
+    --zb-line: #EBDCC2;
+    --zb-ice: #DFF1F6;
+    --zb-caramel: #DBAC6D;
+    --zb-paper: #FFFCF5;
+
+    --zb-ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+    --zb-ease-spring: cubic-bezier(0.34, 1.46, 0.64, 1);
+    --zb-ease-sheet: cubic-bezier(0.19, 1, 0.22, 1);
+}
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+}
+
+html,
+body {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    height: 100%;
+    height: 100dvh;
+    overflow: hidden;
+    font-family: 'Fredoka', ui-sans-serif, system-ui, sans-serif;
+    color: var(--zb-ink);
+    background-color: #FFF9E7;
+    overscroll-behavior: none;
+}
+
+h1,
+h2,
+h3,
+.zb-heading {
+    font-family: 'Baloo 2', 'Fredoka', sans-serif;
+    font-weight: 800;
+    letter-spacing: -0.014em;
+    line-height: 1.06;
+    color: var(--zb-ink);
+}
+
+/* ============================================================================
+   1. EXACT FLUTTER CanvasBackground + 4 Gently Drifting Ambient Orbs
+   ============================================================================ */
+.zb-canvas {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    overflow: hidden;
+    background: linear-gradient(135deg, #FFF5D2 0%, #FFFCF2 54%, #EAF6FB 100%);
+}
+
+.zb-orb {
+    position: absolute;
+    border-radius: 9999px;
+    pointer-events: none;
+    will-change: transform;
+}
+
+.zb-orb-1 {
+    top: -120px;
+    left: -90px;
+    width: clamp(280px, 42vmax, 520px);
+    height: clamp(280px, 42vmax, 520px);
+    background: radial-gradient(circle, rgba(253, 222, 54, 0.38) 0%, rgba(253, 222, 54, 0) 72%);
+    animation: zbOrbDriftA 18s ease-in-out infinite alternate;
+}
+
+.zb-orb-2 {
+    top: 12%;
+    right: -130px;
+    width: clamp(300px, 46vmax, 560px);
+    height: clamp(300px, 46vmax, 560px);
+    background: radial-gradient(circle, rgba(34, 153, 209, 0.24) 0%, rgba(34, 153, 209, 0) 72%);
+    animation: zbOrbDriftB 22s ease-in-out infinite alternate;
+}
+
+.zb-orb-3 {
+    bottom: -140px;
+    left: 6%;
+    width: clamp(260px, 38vmax, 480px);
+    height: clamp(260px, 38vmax, 480px);
+    background: radial-gradient(circle, rgba(219, 172, 109, 0.22) 0%, rgba(219, 172, 109, 0) 72%);
+    animation: zbOrbDriftB 20s ease-in-out infinite alternate-reverse;
+}
+
+.zb-orb-4 {
+    bottom: -90px;
+    right: -70px;
+    width: clamp(250px, 36vmax, 460px);
+    height: clamp(250px, 36vmax, 460px);
+    background: radial-gradient(circle, rgba(253, 222, 54, 0.30) 0%, rgba(253, 222, 54, 0) 72%);
+    animation: zbOrbDriftA 16s ease-in-out infinite alternate-reverse;
+}
+
+@keyframes zbOrbDriftA {
+    0% { transform: translate3d(0, 0, 0) scale(1); }
+    100% { transform: translate3d(26px, 18px, 0) scale(1.06); }
+}
+
+@keyframes zbOrbDriftB {
+    0% { transform: translate3d(0, 0, 0) scale(1); }
+    100% { transform: translate3d(-24px, 22px, 0) scale(1.05); }
+}
+
+/* ============================================================================
+   2. EXACT FLUTTER GlassCard & GlassPanel GLASSMORPHISM PRIMITIVES
+   ============================================================================ */
+.zb-glass-card {
+    position: relative;
+    background: rgba(255, 255, 255, 0.38);
+    backdrop-filter: blur(15px);
+    -webkit-backdrop-filter: blur(15px);
+    border-radius: 22px;
+    border: 1px solid rgba(255, 255, 255, 0.38);
+    box-shadow:
+        0 8px 32px rgba(68, 43, 29, 0.09),
+        inset 0 1px 0 rgba(255, 255, 255, 0.55),
+        inset 0 -1px 0 rgba(255, 255, 255, 0.14),
+        inset 0 0 12px 5px rgba(255, 255, 255, 0.56);
+    overflow: hidden;
+}
+
+.zb-glass-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 1px;
+    background: linear-gradient(90deg, rgba(255, 255, 255, 0) 0%, rgba(255, 255, 255, 0.85) 50%, rgba(255, 255, 255, 0) 100%);
+    pointer-events: none;
+    z-index: 2;
+}
+
+.zb-glass-card::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    width: 1px;
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.85) 0%, rgba(255, 255, 255, 0) 50%, rgba(255, 255, 255, 0.35) 100%);
+    pointer-events: none;
+    z-index: 2;
+}
+
+.zb-glass-panel {
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.84), rgba(255, 255, 255, 0.60));
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border-radius: 26px;
+    border: 1.4px solid rgba(255, 255, 255, 0.88);
+    box-shadow:
+        0 10px 28px -4px rgba(110, 52, 15, 0.08),
+        0 2px 6px rgba(110, 52, 15, 0.04);
+}
+
+.zb-glass-cream {
+    background: linear-gradient(135deg, rgba(255, 245, 210, 0.88), rgba(255, 251, 236, 0.68));
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1.4px solid rgba(255, 255, 255, 0.86);
+    box-shadow:
+        0 10px 26px -6px rgba(110, 52, 15, 0.09),
+        inset 0 1px 0 rgba(255, 255, 255, 0.72);
+}
+
+.zb-glass-ice {
+    background: linear-gradient(135deg, rgba(223, 241, 246, 0.88), rgba(223, 241, 246, 0.64));
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border: 1.2px solid rgba(255, 255, 255, 0.88);
+    box-shadow: 0 6px 18px -4px rgba(34, 153, 209, 0.14);
+}
+
+/* ============================================================================
+   3. FULLY FLUID DEVICE WIDTH + HEIGHT BROCHURE VIEWPORT STAGE
+   ============================================================================ */
+.zb-viewport {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    height: 100%;
+    height: 100dvh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+}
+
+.zb-stage {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    container-type: size;
+    container-name: brochure;
+    background: linear-gradient(165deg, rgba(255, 245, 210, 0.56) 0%, rgba(255, 252, 243, 0.44) 55%, rgba(223, 241, 246, 0.42) 100%);
+    transition: border-radius 0.35s var(--zb-ease-out), box-shadow 0.35s var(--zb-ease-out);
+}
+
+/* Floating Glass Brochure Showcase Frame on Tablets & Desktops */
+@media (min-width: 768px) and (min-height: 580px) {
+    .zb-viewport {
+        padding: clamp(12px, 2.4vh, 28px) clamp(14px, 2.4vw, 32px);
+    }
+
+    .zb-stage {
+        width: min(94vw, 1140px);
+        height: min(92dvh, 840px);
+        border-radius: 34px;
+        border: 1.5px solid rgba(255, 255, 255, 0.82);
+        background: linear-gradient(155deg, rgba(255, 247, 220, 0.72) 0%, rgba(255, 252, 245, 0.58) 54%, rgba(226, 244, 250, 0.56) 100%);
+        backdrop-filter: blur(22px);
+        -webkit-backdrop-filter: blur(22px);
+        box-shadow:
+            0 24px 70px -16px rgba(110, 52, 15, 0.16),
+            0 8px 24px -8px rgba(34, 153, 209, 0.08),
+            inset 0 1.5px 0 rgba(255, 255, 255, 0.92),
+            inset 0 0 24px rgba(255, 255, 255, 0.42);
+    }
+}
+
+/* ============================================================================
+   4. BROCHURE PAGE LAYERS & SMOOTH CHOREOGRAPHED TRANSITIONS
+   ============================================================================ */
+.zb-page {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transform: scale(0.985) translateY(10px);
+    transition:
+        opacity 0.42s var(--zb-ease-out),
+        transform 0.48s var(--zb-ease-out),
+        visibility 0s linear 0.48s;
+    will-change: opacity, transform;
+}
+
+.zb-page.is-active {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    transform: scale(1) translateY(0);
+    transition:
+        opacity 0.42s var(--zb-ease-out),
+        transform 0.52s var(--zb-ease-out),
+        visibility 0s linear 0s;
+    z-index: 5;
+}
+
+.zb-page.is-leaving {
+    opacity: 0;
+    transform: scale(1.018) translateY(-8px);
+    pointer-events: none;
+    z-index: 4;
+}
+
+/* Subtle stagger animations for items inside active pages */
+.zb-stagger {
+    opacity: 0;
+    transform: translateY(18px) scale(0.97);
+    transition:
+        opacity 0.48s var(--zb-ease-out) var(--stagger-delay, 0ms),
+        transform 0.56s var(--zb-ease-spring) var(--stagger-delay, 0ms);
+}
+
+.zb-page.is-active .zb-stagger {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+}
+
+/* ============================================================================
+   5. DECORATIVE MOTIFS (Chocolate Drip, Striped Awning, Curved Arch)
+   ============================================================================ */
+.zb-drip-wrap {
+    position: absolute;
+    top: -2px;
+    left: -1%;
+    width: 102%;
+    height: clamp(54px, 11.5cqh, 118px);
+    pointer-events: none;
+    z-index: 12;
+    transform: translateY(-18%);
+    opacity: 0;
+    transition: transform 0.65s var(--zb-ease-out), opacity 0.45s ease;
+}
+
+.zb-page.is-active .zb-drip-wrap {
+    transform: translateY(0);
+    opacity: 1;
+}
+
+.zb-drip-svg {
+    width: 100%;
+    height: 100%;
+    display: block;
+    filter: drop-shadow(0 8px 12px rgba(68, 43, 29, 0.20));
+}
+
+/* Pricelist Bakery Scalloped Awning (matches 00:03 of .mp4!) */
+.zb-awning {
+    position: relative;
+    width: 100%;
+    height: clamp(44px, 8.6cqh, 76px);
+    flex-shrink: 0;
+    z-index: 12;
+    overflow: hidden;
+    transform: translateY(-100%);
+    transition: transform 0.55s var(--zb-ease-spring);
+}
+
+.zb-page.is-active .zb-awning {
+    transform: translateY(0);
+}
+
+.zb-awning-svg {
+    width: 100%;
+    height: 100%;
+    display: block;
+    filter: drop-shadow(0 6px 10px rgba(68, 43, 29, 0.14));
+}
+
+/* Address Top Curved Arch (matches Image 2 / 00:11!) */
+.zb-arch-top {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: clamp(32px, 6cqh, 58px);
+    pointer-events: none;
+    z-index: 10;
+    opacity: 0;
+    transform: translateY(-16px);
+    transition: opacity 0.45s ease, transform 0.55s var(--zb-ease-out);
+}
+
+.zb-page.is-active .zb-arch-top {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* ============================================================================
+   6. TYPOGRAPHY & SIGNATURE BROCHURE PILLS
+   ============================================================================ */
+.zb-brand-display {
+    font-family: 'Baloo 2', 'Fredoka', sans-serif;
+    font-weight: 800;
+    letter-spacing: 0.02em;
+    line-height: 0.94;
+    color: var(--zb-cocoa-dark);
+    text-shadow:
+        0 3px 0 rgba(255, 255, 255, 0.85),
+        0 8px 20px rgba(110, 52, 15, 0.16);
+}
+
+.zb-title-pill {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: clamp(7px, 1.3cqh, 11px) clamp(24px, 5cqw, 40px);
+    border-radius: 9999px;
+    font-family: 'Baloo 2', 'Fredoka', sans-serif;
+    font-weight: 800;
+    font-size: clamp(1.05rem, min(4.6cqw, 2.7cqh), 1.55rem);
+    letter-spacing: 0.06em;
+    color: var(--zb-cocoa-dark);
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.90), rgba(255, 255, 255, 0.66));
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border: 1.8px solid rgba(110, 52, 15, 0.52);
+    box-shadow:
+        0 5px 0 rgba(110, 52, 15, 0.20),
+        0 10px 24px rgba(110, 52, 15, 0.10),
+        inset 0 1px 0 rgba(255, 255, 255, 0.95);
+}
+
+.zb-title-pill-dashed {
+    background: linear-gradient(135deg, rgba(110, 52, 15, 0.92), rgba(68, 43, 29, 0.92));
+    color: #FFFDF6;
+    border: 1.5px solid rgba(255, 255, 255, 0.25);
+    padding: 4px;
+    border-radius: 18px;
+    box-shadow:
+        0 8px 22px rgba(68, 43, 29, 0.22),
+        inset 0 1px 0 rgba(255, 255, 255, 0.25);
+}
+
+.zb-title-pill-dashed > span {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    border: 1.8px dashed rgba(255, 245, 210, 0.72);
+    border-radius: 13px;
+    padding: clamp(5px, 1cqh, 8px) clamp(24px, 5cqw, 40px);
+    font-family: 'Baloo 2', 'Fredoka', sans-serif;
+    font-weight: 800;
+    font-size: clamp(1.05rem, min(4.6cqw, 2.7cqh), 1.5rem);
+    letter-spacing: 0.08em;
+}
+
+/* ============================================================================
+   7. COVER SCREEN (Page 0) — Adaptive to Height & Width
+   ============================================================================ */
+.zb-cover-grid {
+    position: relative;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+    padding-top: clamp(66px, 14cqh, 132px);
+    padding-left: clamp(18px, 5cqw, 48px);
+    padding-right: clamp(18px, 5cqw, 48px);
+    padding-bottom: 0;
+    gap: clamp(8px, 1.8cqh, 20px);
+}
+
+.zb-cover-content {
+    position: relative;
+    z-index: 6;
+    margin-top: auto;
+    margin-bottom: auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: clamp(10px, 2cqh, 18px);
+    max-width: 620px;
+}
+
+.zb-cover-title {
+    font-size: clamp(2.55rem, min(12.2cqw, 7.2cqh), 4.6rem);
+}
+
+.zb-cover-tagline {
+    font-size: clamp(0.95rem, min(4.1cqw, 2.4cqh), 1.28rem);
+    color: var(--zb-muted);
+    font-weight: 500;
+    letter-spacing: 0.02em;
+}
+
+/* Glossy Tactile OPEN Button */
+.zb-open-btn {
+    position: relative;
+    overflow: hidden;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    min-width: clamp(148px, 38cqw, 210px);
+    padding: clamp(11px, 1.8cqh, 15px) clamp(28px, 6cqw, 44px);
+    border-radius: 9999px;
+    font-family: 'Baloo 2', 'Fredoka', sans-serif;
+    font-weight: 800;
+    font-size: clamp(1.05rem, min(4.3cqw, 2.5cqh), 1.35rem);
+    letter-spacing: 0.10em;
+    color: #FFFDF7;
+    background: linear-gradient(180deg, #8B4A1B 0%, #6E340F 58%, #522408 100%);
+    border: 2px solid rgba(255, 245, 210, 0.72);
+    box-shadow:
+        0 6px 0 rgba(68, 43, 29, 0.36),
+        0 14px 28px rgba(110, 52, 15, 0.28),
+        inset 0 1.5px 0 rgba(255, 255, 255, 0.45);
+    cursor: pointer;
+    transition: transform 0.25s var(--zb-ease-spring), box-shadow 0.25s ease;
+}
+
+.zb-open-btn::after {
+    content: '';
+    position: absolute;
+    top: -40%;
+    left: -60%;
+    width: 45%;
+    height: 180%;
+    background: linear-gradient(105deg, rgba(255, 255, 255, 0) 0%, rgba(255, 255, 255, 0.34) 50%, rgba(255, 255, 255, 0) 100%);
+    transform: skewX(-20deg);
+    animation: zbSheen 4.2s ease-in-out infinite;
+    pointer-events: none;
+}
+
+.zb-open-btn:hover {
+    transform: translateY(-3px) scale(1.03);
+    box-shadow:
+        0 9px 0 rgba(68, 43, 29, 0.32),
+        0 20px 36px rgba(110, 52, 15, 0.32),
+        inset 0 1.5px 0 rgba(255, 255, 255, 0.55);
+}
+
+.zb-open-btn:active,
+.zb-open-btn.is-tapping {
+    transform: translateY(2px) scale(0.96);
+    box-shadow:
+        0 2px 0 rgba(68, 43, 29, 0.38),
+        0 6px 14px rgba(110, 52, 15, 0.24);
+}
+
+@keyframes zbSheen {
+    0%, 55% { left: -65%; }
+    100% { left: 135%; }
+}
+
+/* Cover Hero Cookie peeking generously from bottom edge (like Image 1!) */
+.zb-cover-cookie-stage {
+    position: relative;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: flex-end;
+    height: clamp(160px, 37cqh, 355px);
+    overflow: hidden;
+    pointer-events: none;
+}
+
+.zb-cover-cookie-img {
+    width: clamp(265px, min(88cqw, 52cqh), 470px);
+    height: auto;
+    max-width: none;
+    transform: translateY(34%);
+    filter: drop-shadow(0 -10px 28px rgba(110, 52, 15, 0.24));
+    transition: transform 0.72s var(--zb-ease-out), opacity 0.5s ease;
+    animation: zbCoverCookieFloat 5.5s ease-in-out infinite alternate;
+    will-change: transform;
+}
+
+.zb-page.is-leaving .zb-cover-cookie-img {
+    animation: none;
+    transform: translateY(88%) scale(0.92);
+    opacity: 0;
+}
+
+@keyframes zbCoverCookieFloat {
+    0% { transform: translateY(35%) rotate(-1.2deg); }
+    100% { transform: translateY(30%) rotate(1.2deg); }
+}
+
+/* ============================================================================
+   8. HOME HUB (Page 1) — Floating Cookie Stack + Sliding Bottom Glass Sheet
+   ============================================================================ */
+.zb-hub-layout {
+    position: relative;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    height: 100%;
+    padding-top: clamp(52px, 10.5cqh, 100px);
+}
+
+.zb-hub-hero {
+    position: relative;
+    z-index: 4;
+    flex: 1 1 auto;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: clamp(4px, 1cqh, 12px) clamp(16px, 4cqw, 36px) clamp(10px, 2cqh, 18px);
+    gap: clamp(4px, 1cqh, 10px);
+}
+
+.zb-hub-cookie-stack {
+    width: clamp(118px, min(42cqw, 20cqh), 225px);
+    height: auto;
+    filter: drop-shadow(0 14px 20px rgba(110, 52, 15, 0.22));
+    transform: scale(0.76) translateY(20px);
+    opacity: 0;
+    transition: transform 0.65s var(--zb-ease-spring) 80ms, opacity 0.45s ease 60ms;
+    animation: zbStackFloat 4.8s ease-in-out infinite alternate;
+}
+
+.zb-page.is-active .zb-hub-cookie-stack {
+    transform: scale(1) translateY(0);
+    opacity: 1;
+}
+
+@keyframes zbStackFloat {
+    0% { translate: 0 0; }
+    100% { translate: 0 -7px; }
+}
+
+.zb-hub-title {
+    font-size: clamp(2.05rem, min(9.8cqw, 5.4cqh), 3.3rem);
+}
+
+/* Sliding Frosted Glass Bottom Sheet (exact signature transition from 00:01 & 00:06!) */
+.zb-hub-sheet {
+    position: relative;
+    z-index: 8;
+    flex-shrink: 0;
+    width: 100%;
+    padding: clamp(14px, 2.4cqh, 24px) clamp(16px, 5cqw, 40px) clamp(16px, 3cqh, 28px);
+    border-top-left-radius: clamp(28px, 6cqw, 42px);
+    border-top-right-radius: clamp(28px, 6cqw, 42px);
+    background: linear-gradient(180deg, rgba(255, 252, 244, 0.82) 0%, rgba(255, 248, 226, 0.72) 100%);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border-top: 2.5px solid rgba(110, 52, 15, 0.34);
+    box-shadow:
+        0 -12px 34px rgba(110, 52, 15, 0.09),
+        inset 0 2px 0 rgba(255, 255, 255, 0.92);
+    transform: translateY(105%);
+    transition: transform 0.58s var(--zb-ease-sheet);
+    will-change: transform;
+}
+
+.zb-page.is-active .zb-hub-sheet {
+    transform: translateY(0);
+}
+
+.zb-page.is-sheet-closing .zb-hub-sheet {
+    transform: translateY(108%) !important;
+    transition: transform 0.36s cubic-bezier(0.55, 0, 0.85, 0.36) !important;
+}
+
+/* 4 Social Square Icons Row */
+.zb-social-row {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: clamp(10px, 2.4cqw, 16px);
+    margin-bottom: clamp(14px, 2.5cqh, 22px);
+}
+
+.zb-social-square {
+    width: clamp(38px, min(10.5cqw, 5.4cqh), 46px);
+    height: clamp(38px, min(10.5cqw, 5.4cqh), 46px);
+    border-radius: 13px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: #FFFDF8;
+    background: linear-gradient(145deg, #7E4520, #5F2E0E);
+    border: 1.2px solid rgba(255, 255, 255, 0.50);
+    box-shadow: 0 6px 14px rgba(110, 52, 15, 0.18), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+    transition: transform 0.22s var(--zb-ease-spring), background 0.2s ease, box-shadow 0.2s ease;
+}
+
+.zb-social-square:hover {
+    transform: translateY(-3px) scale(1.08);
+    background: linear-gradient(145deg, #2299D1, #156085);
+    box-shadow: 0 10px 20px rgba(34, 153, 209, 0.30);
+}
+
+/* 2x2 Circular Hub Menu Grid (adapts to 4-column on wide desktop!) */
+.zb-hub-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: clamp(12px, min(3.8cqw, 2.2cqh), 24px);
+    max-width: 390px;
+    margin: 0 auto;
+    place-items: center;
+}
+
+.zb-hub-circle-btn {
+    position: relative;
+    width: clamp(106px, min(36cqw, 19.5cqh), 152px);
+    height: clamp(106px, min(36cqw, 19.5cqh), 152px);
+    border-radius: 9999px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: clamp(5px, 1cqh, 9px);
+    cursor: pointer;
+    background: linear-gradient(145deg, rgba(255, 245, 210, 0.90) 0%, rgba(255, 252, 242, 0.72) 100%);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border: 1.6px solid rgba(255, 255, 255, 0.92);
+    box-shadow:
+        0 10px 26px -6px rgba(110, 52, 15, 0.13),
+        inset 0 2px 0 rgba(255, 255, 255, 0.95),
+        inset 0 0 16px rgba(253, 222, 54, 0.16);
+    color: var(--zb-cocoa-dark);
+    transition:
+        transform 0.28s var(--zb-ease-spring),
+        background 0.22s ease,
+        border-color 0.22s ease,
+        box-shadow 0.25s ease;
+}
+
+.zb-hub-circle-btn svg {
+    width: clamp(34px, min(11cqw, 6cqh), 52px);
+    height: clamp(34px, min(11cqw, 6cqh), 52px);
+    transition: transform 0.3s var(--zb-ease-spring), color 0.2s ease;
+}
+
+.zb-hub-circle-btn .zb-hub-circle-label {
+    font-family: 'Baloo 2', 'Fredoka', sans-serif;
+    font-weight: 800;
+    font-size: clamp(0.74rem, min(3.1cqw, 1.8cqh), 0.95rem);
+    letter-spacing: 0.05em;
+    color: var(--zb-cocoa);
+}
+
+.zb-hub-circle-btn:hover {
+    transform: translateY(-5px) scale(1.04);
+    border-color: rgba(253, 222, 54, 0.95);
+    background: linear-gradient(145deg, rgba(255, 251, 225, 0.96), rgba(223, 241, 246, 0.78));
+    box-shadow:
+        0 16px 32px -8px rgba(110, 52, 15, 0.18),
+        0 0 0 4px rgba(253, 222, 54, 0.24),
+        inset 0 2px 0 rgba(255, 255, 255, 1);
+}
+
+.zb-hub-circle-btn:hover svg {
+    transform: scale(1.08) rotate(-3deg);
+}
+
+/* Signature Sky-Blue Tap Highlight from 00:02 & 00:08 of the .mp4! */
+.zb-hub-circle-btn.is-tapping,
+.zb-home-btn.is-tapping {
+    transform: scale(0.93) !important;
+    background: linear-gradient(145deg, rgba(34, 153, 209, 0.34), rgba(223, 241, 246, 0.92)) !important;
+    border-color: rgba(34, 153, 209, 0.72) !important;
+    box-shadow:
+        0 0 0 7px rgba(34, 153, 209, 0.20),
+        0 8px 22px rgba(34, 153, 209, 0.24) !important;
+}
+
+/* ============================================================================
+   9. SUB-PAGE SHELL (Pinned Header + Smooth Scroll Body + Pinned Home Dock)
+   ============================================================================ */
+.zb-subpage-header {
+    position: relative;
+    z-index: 10;
+    flex-shrink: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: clamp(10px, 2cqh, 18px) clamp(14px, 4cqw, 36px) clamp(6px, 1.2cqh, 12px);
+    gap: clamp(6px, 1.2cqh, 10px);
+}
+
+.zb-subpage-scroll {
+    position: relative;
+    z-index: 6;
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow-y: auto;
+    overflow-x: hidden;
+    -webkit-overflow-scrolling: touch;
+    padding: clamp(6px, 1.2cqh, 14px) clamp(14px, 4cqw, 40px) clamp(16px, 2.6cqh, 28px);
+    scrollbar-width: none;
+}
+
+.zb-subpage-scroll::-webkit-scrollbar {
+    display: none;
+}
+
+@media (hover: hover) and (pointer: fine) {
+    .zb-subpage-scroll {
+        scrollbar-width: thin;
+        scrollbar-color: rgba(110, 52, 15, 0.22) transparent;
+    }
+
+    .zb-subpage-scroll::-webkit-scrollbar {
+        display: block;
+        width: 5px;
+    }
+
+    .zb-subpage-scroll::-webkit-scrollbar-track {
+        background: transparent;
+    }
+
+    .zb-subpage-scroll::-webkit-scrollbar-thumb {
+        background: rgba(110, 52, 15, 0.22);
+        border-radius: 9999px;
+    }
+}
+
+.zb-subpage-footer {
+    position: relative;
+    z-index: 12;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    padding: clamp(8px, 1.4cqh, 14px) clamp(16px, 4cqw, 32px) clamp(12px, 2cqh, 18px);
+    background: linear-gradient(0deg, rgba(255, 250, 236, 0.88) 0%, rgba(255, 250, 236, 0.35) 65%, rgba(255, 250, 236, 0) 100%);
+}
+
+/* Signature Bottom Home Button (honoring Images 2, 3, 4 & .mp4 00:04/00:08/00:12!) */
+.zb-home-btn {
+    width: clamp(46px, min(12cqw, 6.4cqh), 56px);
+    height: clamp(46px, min(12cqw, 6.4cqh), 56px);
+    border-radius: 18px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--zb-cocoa-dark);
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.88), rgba(255, 245, 210, 0.72));
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border: 1.5px solid rgba(255, 255, 255, 0.92);
+    box-shadow:
+        0 8px 20px -4px rgba(110, 52, 15, 0.16),
+        inset 0 1px 0 rgba(255, 255, 255, 0.95);
+    cursor: pointer;
+    transition: transform 0.24s var(--zb-ease-spring), background 0.2s ease, box-shadow 0.2s ease;
+}
+
+.zb-home-btn:hover {
+    transform: translateY(-3px) scale(1.06);
+    background: linear-gradient(135deg, rgba(253, 222, 54, 0.56), rgba(255, 255, 255, 0.90));
+    color: var(--zb-cocoa);
+}
+
+/* ============================================================================
+   10. PRICELIST PRODUCT CARDS (Responsive Grid + Tactile Glass Elevation)
+   ============================================================================ */
+.zb-product-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: clamp(10px, min(3cqw, 2cqh), 20px);
+    max-width: 980px;
+    margin: 0 auto;
+}
+
+.zb-product-card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    border-radius: clamp(18px, 3cqw, 24px);
+    padding: clamp(7px, 1.3cqw, 12px);
+    background: linear-gradient(145deg, rgba(255, 255, 255, 0.90), rgba(255, 255, 255, 0.66));
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border: 1.4px solid rgba(255, 255, 255, 0.94);
+    box-shadow:
+        0 10px 26px -6px rgba(110, 52, 15, 0.11),
+        0 2px 6px rgba(110, 52, 15, 0.05);
+    cursor: pointer;
+    transition: transform 0.28s var(--zb-ease-spring), box-shadow 0.28s ease, border-color 0.22s ease;
+}
+
+.zb-product-card:hover {
+    transform: translateY(-5px);
+    border-color: rgba(253, 222, 54, 0.92);
+    box-shadow:
+        0 18px 34px -8px rgba(110, 52, 15, 0.18),
+        0 0 0 3px rgba(253, 222, 54, 0.20);
+}
+
+.zb-product-img-wrap {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    border-radius: clamp(13px, 2.2cqw, 18px);
+    overflow: hidden;
+    background: var(--zb-cream);
+}
+
+.zb-product-img-wrap img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.55s var(--zb-ease-out);
+}
+
+.zb-product-card:hover .zb-product-img-wrap img {
+    transform: scale(1.07);
+}
+
+/* ============================================================================
+   11. NOTES CLIPBOARD CARD (Homage to Image 3 + Zxhi Glassmorphism)
+   ============================================================================ */
+.zb-notes-clipboard {
+    position: relative;
+    max-width: 720px;
+    margin: clamp(18px, 3cqh, 28px) auto clamp(8px, 1.6cqh, 16px);
+    padding: clamp(12px, 2cqw, 18px);
+    border-radius: 26px;
+    background: linear-gradient(145deg, rgba(255, 255, 255, 0.90), rgba(255, 252, 245, 0.72));
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    border: 1.5px solid rgba(255, 255, 255, 0.95);
+    box-shadow:
+        0 14px 36px -8px rgba(110, 52, 15, 0.12),
+        inset 0 1px 0 rgba(255, 255, 255, 0.95);
+}
+
+.zb-notes-dashed {
+    position: relative;
+    border: 2.2px dashed rgba(110, 52, 15, 0.48);
+    border-radius: 18px;
+    padding: clamp(50px, 8cqh, 66px) clamp(14px, 3.2cqw, 28px) clamp(18px, 2.8cqh, 28px);
+}
+
+.zb-notes-clip-tab {
+    position: absolute;
+    top: -18px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 4;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 9px 22px;
+    border-radius: 14px 14px 18px 18px;
+    background: linear-gradient(180deg, #7A3B12 0%, #58270A 100%);
+    color: #FFF7DE;
+    border: 1.5px solid rgba(255, 245, 210, 0.45);
+    box-shadow: 0 8px 18px rgba(68, 43, 29, 0.24);
+}
+
+/* ============================================================================
+   12. ADDRESS PAGE STORE CARDS & 2x2 CHANNEL PILLS (Homage to Image 2)
+   ============================================================================ */
+.zb-shop-ribbon {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 24px;
+    border-radius: 9999px;
+    font-family: 'Baloo 2', 'Fredoka', sans-serif;
+    font-weight: 800;
+    letter-spacing: 0.14em;
+    font-size: clamp(0.86rem, min(3.4cqw, 2cqh), 1.05rem);
+    color: var(--zb-cocoa-dark);
+    background: linear-gradient(135deg, rgba(219, 172, 109, 0.56), rgba(253, 222, 54, 0.44));
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1.3px solid rgba(255, 255, 255, 0.85);
+    box-shadow: 0 6px 18px rgba(110, 52, 15, 0.10);
+}
+
+.zb-channel-pill {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: clamp(10px, 1.6cqh, 13px) clamp(14px, 2.4cqw, 20px);
+    border-radius: 9999px;
+    font-weight: 600;
+    font-size: clamp(0.84rem, min(3.3cqw, 1.9cqh), 0.98rem);
+    color: var(--zb-cocoa-dark);
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.90), rgba(255, 255, 255, 0.68));
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border: 1.6px solid rgba(110, 52, 15, 0.42);
+    box-shadow: 0 6px 16px -4px rgba(110, 52, 15, 0.10);
+    transition: transform 0.24s var(--zb-ease-spring), border-color 0.2s ease, background 0.2s ease;
+}
+
+.zb-channel-pill:hover {
+    transform: translateY(-3px) scale(1.02);
+    border-color: var(--zb-blue);
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.98), rgba(223, 241, 246, 0.85));
+}
+
+/* Default stacked mobile layout for split sections (matches @container breakpoint cleanly) */
+.zb-notes-grid,
+.zb-family-split,
+.zb-address-split {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.zb-address-split {
+    gap: 18px;
+}
+
+/* ============================================================================
+   13. CONTAINER QUERIES — RESPONSIVE ADAPTATION FOR EVERY WIDTH & HEIGHT!
+   ============================================================================ */
+
+/* Wide Stage (Tablets landscape & Desktops >= 760px wide inside stage) */
+@container brochure (min-width: 760px) {
+    .zb-hub-grid {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        max-width: 740px;
+        gap: clamp(16px, 2.6cqw, 30px);
+    }
+
+    .zb-product-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .zb-desktop-nav {
+        display: inline-flex !important;
+    }
+
+    .zb-notes-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 14px 22px;
+    }
+
+    .zb-family-split {
+        display: grid;
+        grid-template-columns: 5fr 7fr;
+        gap: 20px;
+        align-items: start;
+    }
+
+    .zb-address-split {
+        display: grid;
+        grid-template-columns: 1.15fr 1fr;
+        gap: 22px;
+        align-items: start;
+    }
+}
+
+/* Compact Landscape Phones / Very Short Screens (height <= 540px & wider than tall) */
+@container brochure (max-height: 540px) and (min-width: 520px) {
+    .zb-drip-wrap {
+        height: 44px;
+    }
+
+    .zb-awning {
+        height: 30px;
+    }
+
+    .zb-arch-top {
+        height: 22px;
+    }
+
+    .zb-subpage-header {
+        padding: 6px 16px 4px;
+        gap: 4px;
+    }
+
+    .zb-subpage-footer {
+        padding: 6px 16px 8px;
+    }
+
+    .zb-desktop-nav {
+        display: none !important;
+    }
+
+    .zb-cover-grid {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-evenly;
+        padding-top: 46px;
+        padding-bottom: 14px;
+        gap: 24px;
+    }
+
+    .zb-cover-content {
+        align-items: flex-start;
+        text-align: left;
+        flex: 1 1 52%;
+        gap: 8px;
+    }
+
+    .zb-cover-title {
+        font-size: clamp(2rem, 8.5cqh, 3.1rem);
+    }
+
+    .zb-cover-cookie-stage {
+        flex: 0 0 42%;
+        height: 76cqh;
+        align-items: center;
+        overflow: visible;
+    }
+
+    .zb-cover-cookie-img {
+        width: min(38cqw, 68cqh);
+        transform: translateY(0) !important;
+        animation: zbStackFloat 4.8s ease-in-out infinite alternate;
+    }
+
+    .zb-hub-layout {
+        flex-direction: row;
+        align-items: stretch;
+        padding-top: 40px;
+    }
+
+    .zb-hub-hero {
+        flex: 0 0 42%;
+        padding: 10px 16px;
+    }
+
+    .zb-hub-cookie-stack {
+        width: min(24cqw, 36cqh);
+    }
+
+    .zb-hub-sheet {
+        flex: 1 1 58%;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        border-top-right-radius: 0;
+        border-bottom-left-radius: 30px;
+        border-top: none;
+        border-left: 2px solid rgba(110, 52, 15, 0.28);
+        padding: 12px 18px;
+    }
+
+    .zb-hub-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        max-width: 300px;
+        gap: 10px;
+    }
+
+    .zb-hub-circle-btn {
+        width: clamp(82px, 28cqh, 114px);
+        height: clamp(82px, 28cqh, 114px);
+    }
+
+    .zb-product-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+}
+
+/* Ultra-short Portrait Phones (e.g., 360x600 / iPhone SE height <= 660px) */
+@container brochure (max-height: 670px) and (max-width: 519px) {
+    .zb-drip-wrap {
+        height: 54px;
+    }
+
+    .zb-cover-grid {
+        padding-top: 62px;
+        gap: 6px;
+    }
+
+    .zb-cover-cookie-stage {
+        height: 32cqh;
+    }
+
+    .zb-hub-layout {
+        padding-top: 50px;
+    }
+
+    .zb-hub-cookie-stack {
+        width: 112px;
+    }
+
+    .zb-hub-sheet {
+        padding: 12px 14px 14px;
+    }
+
+    .zb-social-row {
+        margin-bottom: 10px;
+    }
+
+    .zb-hub-circle-btn {
+        width: 98px;
+        height: 98px;
+    }
+}
+
+/* ============================================================================
+   14. MODALS, TOASTS & ACCESSIBILITY
+   ============================================================================ */
+.zb-modal-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 60;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: clamp(12px, 3vw, 24px);
+    background: rgba(68, 43, 29, 0.36);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition: opacity 0.28s ease, visibility 0s linear 0.28s;
+}
+
+.zb-modal-backdrop.is-open {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    transition: opacity 0.28s ease, visibility 0s linear 0s;
+}
+
+.zb-modal-card {
+    width: min(100%, 490px);
+    max-height: min(88dvh, 720px);
+    overflow-y: auto;
+    border-radius: 28px;
+    background: linear-gradient(145deg, rgba(255, 253, 246, 0.96), rgba(255, 246, 220, 0.92));
+    border: 1.5px solid rgba(255, 255, 255, 0.96);
+    box-shadow: 0 26px 64px rgba(68, 43, 29, 0.26);
+    transform: translateY(20px) scale(0.95);
+    transition: transform 0.36s var(--zb-ease-spring);
+}
+
+.zb-modal-backdrop.is-open .zb-modal-card {
+    transform: translateY(0) scale(1);
+}
+
+.zb-toast {
+    position: fixed;
+    left: 50%;
+    bottom: clamp(18px, 3vh, 30px);
+    z-index: 80;
+    transform: translate(-50%, 24px);
+    opacity: 0;
+    pointer-events: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 11px 20px;
+    border-radius: 9999px;
+    background: rgba(68, 43, 29, 0.94);
+    color: #FFFDF7;
+    font-size: 0.88rem;
+    font-weight: 600;
+    box-shadow: 0 14px 30px rgba(68, 43, 29, 0.28);
+    border: 1px solid rgba(253, 222, 54, 0.42);
+    transition: opacity 0.28s ease, transform 0.34s var(--zb-ease-spring);
+}
+
+.zb-toast.is-visible {
+    opacity: 1;
+    transform: translate(-50%, 0);
+}
+
+.zb-input {
+    width: 100%;
+    border-radius: 16px;
+    border: 1.4px solid var(--zb-line);
+    background: rgba(255, 255, 255, 0.88);
+    padding: 10px 14px;
+    font-family: inherit;
+    font-size: 0.92rem;
+    color: var(--zb-ink);
+    outline: none;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+}
+
+.zb-input:focus {
+    border-color: var(--zb-blue);
+    background: #FFFFFF;
+    box-shadow: 0 0 0 3px rgba(34, 153, 209, 0.18);
+}
+
+.zb-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 14px;
+    border-radius: 9999px;
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: var(--zb-ink);
+    background: rgba(255, 255, 255, 0.80);
+    border: 1.2px solid var(--zb-line);
+    cursor: pointer;
+    transition: all 0.22s var(--zb-ease-spring);
+}
+
+.zb-chip:hover {
+    background: rgba(255, 255, 255, 0.96);
+    transform: translateY(-1px);
+}
+
+.zb-chip.is-selected {
+    background: rgba(253, 222, 54, 0.66);
+    border-color: rgba(110, 52, 15, 0.35);
+    color: var(--zb-cocoa-dark);
+    box-shadow: 0 4px 12px rgba(110, 52, 15, 0.10);
+}
+
+/* Reduced Motion Respect */
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}
