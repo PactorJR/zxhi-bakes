@@ -4,14 +4,14 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
     <meta name="theme-color" content="#FFF5D2">
-    <meta name="description" content="Zxhi Bakes — Small-batch chunky cookies & handcrafted bento cakes baked warm from our home kitchen.">
-    <meta property="og:title" content="Zxhi Bakes · Digital Bakery Brochure">
-    <meta property="og:description" content="Explore our chunky cookies, signature chocolate bento cakes, ordering notes, and delivery areas.">
-    <meta property="og:image" content="./assets/images/zxhi-logo.jpg">
+    <meta name="description" content="Zhxi Bakes — Small-batch chunky cookies, mini-cakes, muffins &amp; baked pastries crafted warm from our home kitchen.">
+    <meta property="og:title" content="Zhxi Bakes · Digital Bakery Brochure">
+    <meta property="og:description" content="Explore our oven-baked pastries, chunky cookies, chocolate bento cakes, ordering notes, and delivery areas.">
+    <meta property="og:image" content="./assets/images/zxhi-favicon.png">
     <meta property="og:type" content="website">
 
-    <title>Zxhi Bakes · Digital Bakery Brochure</title>
-    <link rel="icon" type="image/jpeg" href="./assets/images/zxhi-logo.jpg">
+    <title>Zhxi Bakes · Digital Bakery Brochure</title>
+    <link rel="icon" type="image/png" href="./assets/images/zxhi-favicon.png">
 
     <style>
         @font-face {
@@ -68,7 +68,32 @@
     <link rel="stylesheet" href="./assets/css/brochure.css">
 </head>
 <body class="antialiased selection:bg-zb-lemon/65 selection:text-zb-cocoa">
-    <!-- Exact Zxhi Bakes Mobile Ambient Orb Glassmorphism Canvas -->
+    <!-- Opening MP4 Splash Animation Overlay -->
+    <div id="zb-intro-splash" class="zb-intro-splash" role="dialog" aria-label="Zhxi Bakes Opening Animation">
+        <button id="zb-intro-skip" type="button" class="zb-intro-skip" aria-label="Skip opening animation">
+            <span>Skip</span>
+            <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="m9 6 6 6-6 6"/></svg>
+        </button>
+
+        <div class="zb-intro-media-wrap">
+            <video
+                id="zb-intro-video"
+                class="zb-intro-video"
+                autoplay
+                muted
+                playsinline
+                preload="auto"
+                poster="./assets/images/zxhi-favicon.png"
+            >
+                <source src="./assets/video/intro.mp4" type="video/mp4">
+            </video>
+            <div class="zb-intro-progress" aria-hidden="true">
+                <span id="zb-intro-progress-bar" class="zb-intro-progress-bar"></span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Exact Flutter CanvasBackground + 4 Gently Drifting Ambient Orbs -->
     <div class="zb-canvas" aria-hidden="true">
         <div class="zb-orb zb-orb-1"></div>
         <div class="zb-orb zb-orb-2"></div>
@@ -81,23 +106,23 @@
             id="brochure-stage"
             class="zb-stage"
             data-page="cover"
-            aria-label="Zxhi Bakes Interactive Brochure"
+            aria-label="Zhxi Bakes Interactive Brochure"
         >
             <!-- ============================================================
-                 PAGE 0: WELCOME COVER ("OPEN" SPLASH)
+                 PAGE 0: WELCOME COVER (CENTERED NEW LOGO + FLUTTER GLASS)
                  ============================================================ -->
             <section id="page-cover" class="zb-page" aria-label="Welcome Cover">
                 <div class="zb-drip-wrap" aria-hidden="true">
                     <svg class="zb-drip-svg" viewBox="0 0 1200 180" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
                         <defs>
                             <linearGradient id="zbChocoGrad_cover" x1="0%" y1="0%" x2="0%" y2="100%">
-                                <stop offset="0%" stop-color="#4A210B"/>
-                                <stop offset="52%" stop-color="#6E340F"/>
-                                <stop offset="86%" stop-color="#8C481C"/>
-                                <stop offset="100%" stop-color="#53240A"/>
+                                <stop offset="0%" stop-color="#53240B"/>
+                                <stop offset="55%" stop-color="#6E340F"/>
+                                <stop offset="88%" stop-color="#8B481D"/>
+                                <stop offset="100%" stop-color="#5A270C"/>
                             </linearGradient>
                             <linearGradient id="zbChocoGloss_cover" x1="0%" y1="0%" x2="0%" y2="100%">
-                                <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.46"/>
+                                <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.48"/>
                                 <stop offset="100%" stop-color="#FFF5D2" stop-opacity="0"/>
                             </linearGradient>
                         </defs>
@@ -110,29 +135,44 @@
                     </svg>
                 </div>
 
+                <!-- Replay Intro Mini Glass Button -->
+                <div class="zb-corner-controls">
+                    <button type="button" data-replay-intro title="Replay opening animation" class="zb-flutter-pill-btn">
+                        <svg class="w-3.5 h-3.5 text-zb-cocoa" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.14v14l11-7-11-7Z"/></svg>
+                        <span>Intro</span>
+                    </button>
+                </div>
+
                 <div class="zb-cover-grid">
                     <div class="zb-cover-content">
-                        <div class="zb-stagger zb-glass-panel inline-flex items-center gap-2.5 !rounded-full px-4 py-1.5" style="--stagger-delay: 40ms;">
-                            <img
-                                data-brand-src="logo_url"
-                                src="./assets/images/zxhi-logo.jpg"
-                                alt="Zxhi Bakes logo"
-                                class="w-7 h-7 sm:w-8 sm:h-8 rounded-full object-cover border-2 border-white shadow-sm"
-                            >
-                            <span data-brand-text="welcome_label" class="zb-heading text-base sm:text-xl tracking-wide text-zb-cocoa">
+                        <!-- Frosted Flutter Glass Welcome Badge -->
+                        <div class="zb-stagger zb-glass-card zb-welcome-pill" style="--stagger-delay: 40ms;">
+                            <span class="zb-flutter-icon-tile zb-tile-lemon zb-tile-xs" aria-hidden="true">
+                                <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2.2 4.6 5 .7-3.6 3.5.9 5-4.5-2.4-4.5 2.4.9-5-3.6-3.5 5-.7L12 3Z"/></svg>
+                            </span>
+                            <span data-brand-text="welcome_label" class="zb-heading text-base sm:text-lg tracking-wide text-zb-cocoa">
                                 Welcome
                             </span>
                         </div>
 
-                        <h1 data-brand-text="name" class="zb-stagger zb-brand-display zb-cover-title uppercase" style="--stagger-delay: 90ms;">
-                            Zxhi Bakes
-                        </h1>
+                        <!-- New Zhxi Bakes Logo Centered in the Middle inside a Luminous Glass Halo -->
+                        <div class="zb-stagger zb-logo-centerpiece" style="--stagger-delay: 100ms;">
+                            <div class="zb-glass-card zb-logo-glass-card">
+                                <img
+                                    data-brand-src="logo_url"
+                                    src="./assets/images/zxhi-logo.png"
+                                    alt="Zhxi Bakes"
+                                    class="zb-logo-hero-img"
+                                    decoding="async"
+                                >
+                            </div>
+                        </div>
 
-                        <p data-brand-text="tagline" class="zb-stagger zb-cover-tagline" style="--stagger-delay: 140ms;">
+                        <p data-brand-text="tagline" class="zb-stagger zb-cover-tagline" style="--stagger-delay: 160ms;">
                             Come and take a lookie
                         </p>
 
-                        <div class="zb-stagger pt-1" style="--stagger-delay: 190ms;">
+                        <div class="zb-stagger pt-1" style="--stagger-delay: 210ms;">
                             <button id="btn-open-brochure" type="button" data-go-page="hub" class="zb-open-btn">
                                 <span>OPEN</span>
                                 <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -155,20 +195,20 @@
             </section>
 
             <!-- ============================================================
-                 PAGE 1: HOME HUB (COOKIE STACK + SLIDING GLASS SHEET)
+                 PAGE 1: HOME HUB (CENTERED LOGO + FLUTTER GLASS SHEET)
                  ============================================================ -->
             <section id="page-hub" class="zb-page" aria-label="Brochure Home Hub">
                 <div class="zb-drip-wrap" aria-hidden="true">
                     <svg class="zb-drip-svg" viewBox="0 0 1200 180" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
                         <defs>
                             <linearGradient id="zbChocoGrad_hub" x1="0%" y1="0%" x2="0%" y2="100%">
-                                <stop offset="0%" stop-color="#4A210B"/>
-                                <stop offset="52%" stop-color="#6E340F"/>
-                                <stop offset="86%" stop-color="#8C481C"/>
-                                <stop offset="100%" stop-color="#53240A"/>
+                                <stop offset="0%" stop-color="#53240B"/>
+                                <stop offset="55%" stop-color="#6E340F"/>
+                                <stop offset="88%" stop-color="#8B481D"/>
+                                <stop offset="100%" stop-color="#5A270C"/>
                             </linearGradient>
                             <linearGradient id="zbChocoGloss_hub" x1="0%" y1="0%" x2="0%" y2="100%">
-                                <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.46"/>
+                                <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.48"/>
                                 <stop offset="100%" stop-color="#FFF5D2" stop-opacity="0"/>
                             </linearGradient>
                         </defs>
@@ -181,21 +221,21 @@
                     </svg>
                 </div>
 
-                <!-- Top-Corner Glass Utility Pills -->
-                <div class="absolute top-3 right-3 sm:top-4 sm:right-5 z-20 flex items-center gap-2">
-                    <button type="button" data-go-page="cover" title="Back to Welcome Cover" class="inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-bold text-zb-cocoa bg-white/75 hover:bg-white border border-white/90 backdrop-blur-md shadow-sm transition cursor-pointer">
+                <!-- Flutter-Style Top-Corner Glass Pills -->
+                <div class="zb-corner-controls">
+                    <button type="button" data-go-page="cover" title="Back to Welcome Cover" class="zb-flutter-pill-btn">
                         <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><path d="M15 18l-6-6 6-6"/></svg>
                         <span>Cover</span>
                     </button>
-                    <button type="button" data-open-bag title="Open Brochure Order Bag" class="relative inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-bold text-white bg-zb-cocoa/90 hover:bg-zb-cocoa border border-white/40 backdrop-blur-md shadow-sm transition cursor-pointer">
-                        <svg class="w-3.5 h-3.5 text-zb-lemon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M6 8h12l-1 12a2 2 0 0 1-2 1.8H9a2 2 0 0 1-2-1.8L6 8Z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>
-                        <span>Bag</span>
-                        <span data-bag-dot class="hidden items-center justify-center min-w-[18px] h-[18px] px-1 rounded-full bg-zb-lemon text-zb-cocoa text-[10px] font-extrabold">0</span>
+                    <button type="button" data-open-bag title="Open Brochure Order Bag" class="zb-flutter-bag-pill">
+                        <svg class="w-3.5 h-3.5 text-zb-blue shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M6 8h12l-1 12a2 2 0 0 1-2 1.8H9a2 2 0 0 1-2-1.8L6 8Z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>
+                        <span data-bag-badge>Order Bag</span>
                     </button>
                 </div>
 
                 <div class="zb-hub-layout">
                     <div class="zb-hub-hero">
+                        <!-- Floating Oven-Baked Pastries + Centered New Logo -->
                         <img
                             data-brand-src="pastry_cluster_url"
                             src="./assets/images/pastry-assortment.png"
@@ -203,68 +243,75 @@
                             class="zb-hub-cookie-stack"
                             decoding="async"
                         >
-                        <div class="flex items-center justify-center gap-2">
+                        <div class="zb-hub-logo-wrap">
                             <img
                                 data-brand-src="logo_url"
-                                src="./assets/images/zxhi-logo.jpg"
-                                alt="Zxhi Bakes"
-                                class="w-8 h-8 sm:w-9 sm:h-9 rounded-full object-cover border-2 border-white shadow-sm"
+                                src="./assets/images/zxhi-logo.png"
+                                alt="Zhxi Bakes"
+                                class="zb-hub-logo-img"
+                                decoding="async"
                             >
-                            <h2 data-brand-text="name" class="zb-brand-display zb-hub-title uppercase">Zxhi Bakes</h2>
                         </div>
                         <p data-brand-text="tagline" class="zb-cover-tagline">Come and take a lookie</p>
                     </div>
 
-                    <div class="zb-hub-sheet">
+                    <!-- Sliding Flutter GlassCard Bottom Sheet -->
+                    <div class="zb-hub-sheet zb-glass-card">
                         <div id="hub-social-row" class="zb-social-row"></div>
 
                         <nav class="zb-hub-grid" aria-label="Brochure Sections">
-                            <button type="button" data-go-page="pricelist" class="zb-hub-circle-btn zb-stagger" style="--stagger-delay: 160ms;">
-                                <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                                    <!-- Cupcake / Muffin -->
-                                    <path d="M16 36h22l-2.6 14H18.6L16 36Z" fill="#FFF5D2"/>
-                                    <path d="M22 36l1.2 14M27 36v14M32 36l-1.2 14"/>
-                                    <path d="M14 36c0-5 3.6-8.4 7.8-8.8 1.4-4 5.2-6.7 9.6-6.2 4.3.5 7.4 4.1 7.6 8.2 1.6 1.5 2.5 3.8 2 6.8H14Z"/>
-                                    <circle cx="27" cy="17.5" r="3.2" fill="#FDDE36"/>
-                                    <!-- Baked Donut peeking on the right -->
-                                    <circle cx="46.5" cy="40.5" r="10.5" fill="#FFF5D2"/>
-                                    <circle cx="46.5" cy="40.5" r="3.5"/>
-                                    <path d="M39.5 35.5c2 2 4.4.4 6.8 1.6 2.1 1 3.7-.3 6.2 1.2"/>
-                                </svg>
+                            <button type="button" data-go-page="pricelist" class="zb-hub-circle-btn zb-hub-tone-lemon zb-glass-card zb-stagger" style="--stagger-delay: 150ms;">
+                                <span class="zb-flutter-icon-tile zb-tile-lemon zb-hub-tile-icon" aria-hidden="true">
+                                    <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+                                        <path d="M16 36h22l-2.6 14H18.6L16 36Z" fill="#FFF5D2"/>
+                                        <path d="M22 36l1.2 14M27 36v14M32 36l-1.2 14"/>
+                                        <path d="M14 36c0-5 3.6-8.4 7.8-8.8 1.4-4 5.2-6.7 9.6-6.2 4.3.5 7.4 4.1 7.6 8.2 1.6 1.5 2.5 3.8 2 6.8H14Z"/>
+                                        <circle cx="27" cy="17.5" r="3.2" fill="#FDDE36"/>
+                                        <circle cx="46.5" cy="40.5" r="10.5" fill="#FFF5D2"/>
+                                        <circle cx="46.5" cy="40.5" r="3.5"/>
+                                        <path d="M39.5 35.5c2 2 4.4.4 6.8 1.6 2.1 1 3.7-.3 6.2 1.2"/>
+                                    </svg>
+                                </span>
                                 <span class="zb-hub-circle-label">PRICELIST</span>
                             </button>
 
-                            <button type="button" data-go-page="notes" class="zb-hub-circle-btn zb-stagger" style="--stagger-delay: 220ms;">
-                                <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                                    <rect x="13" y="14" width="32" height="38" rx="4"/>
-                                    <path d="M20 10v8M26 10v8M32 10v8M38 10v8"/>
-                                    <path d="M19 26h14M19 33h11M19 40h16"/>
-                                    <path d="M36 39l13-13a3 3 0 0 1 4.2 4.2L40.2 43.2 34 45l2-6Z" fill="#FFF5D2"/>
-                                </svg>
+                            <button type="button" data-go-page="notes" class="zb-hub-circle-btn zb-hub-tone-ice zb-glass-card zb-stagger" style="--stagger-delay: 210ms;">
+                                <span class="zb-flutter-icon-tile zb-tile-ice zb-hub-tile-icon" aria-hidden="true">
+                                    <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+                                        <rect x="13" y="14" width="32" height="38" rx="4"/>
+                                        <path d="M20 10v8M26 10v8M32 10v8M38 10v8"/>
+                                        <path d="M19 26h14M19 33h11M19 40h16"/>
+                                        <path d="M36 39l13-13a3 3 0 0 1 4.2 4.2L40.2 43.2 34 45l2-6Z" fill="#DFF1F6"/>
+                                    </svg>
+                                </span>
                                 <span class="zb-hub-circle-label">NOTES</span>
                             </button>
 
-                            <button type="button" data-go-page="family" class="zb-hub-circle-btn zb-stagger" style="--stagger-delay: 280ms;">
-                                <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                                    <path d="M32 10l2.1 4.3 4.7.7-3.4 3.3.8 4.7-4.2-2.2-4.2 2.2.8-4.7-3.4-3.3 4.7-.7L32 10Z" fill="#FDDE36"/>
-                                    <path d="M17 15l1.5 3 3.3.5-2.4 2.3.6 3.3-3-1.6-3 1.6.6-3.3-2.4-2.3 3.3-.5L17 15Z"/>
-                                    <path d="M47 15l1.5 3 3.3.5-2.4 2.3.6 3.3-3-1.6-3 1.6.6-3.3-2.4-2.3 3.3-.5L47 15Z"/>
-                                    <circle cx="32" cy="34" r="5.5"/>
-                                    <path d="M22 50c0-5 4.5-8.5 10-8.5s10 3.5 10 8.5"/>
-                                    <circle cx="17.5" cy="37" r="4"/>
-                                    <path d="M10.5 50c0-3.8 3-6.5 7-6.5 1.5 0 2.9.4 4 1.1"/>
-                                    <circle cx="46.5" cy="37" r="4"/>
-                                    <path d="M53.5 50c0-3.8-3-6.5-7-6.5-1.5 0-2.9.4-4 1.1"/>
-                                </svg>
+                            <button type="button" data-go-page="family" class="zb-hub-circle-btn zb-hub-tone-peach zb-glass-card zb-stagger" style="--stagger-delay: 270ms;">
+                                <span class="zb-flutter-icon-tile zb-tile-peach zb-hub-tile-icon" aria-hidden="true">
+                                    <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                                        <path d="M32 10l2.1 4.3 4.7.7-3.4 3.3.8 4.7-4.2-2.2-4.2 2.2.8-4.7-3.4-3.3 4.7-.7L32 10Z" fill="#FDDE36"/>
+                                        <path d="M17 15l1.5 3 3.3.5-2.4 2.3.6 3.3-3-1.6-3 1.6.6-3.3-2.4-2.3 3.3-.5L17 15Z"/>
+                                        <path d="M47 15l1.5 3 3.3.5-2.4 2.3.6 3.3-3-1.6-3 1.6.6-3.3-2.4-2.3 3.3-.5L47 15Z"/>
+                                        <circle cx="32" cy="34" r="5.5"/>
+                                        <path d="M22 50c0-5 4.5-8.5 10-8.5s10 3.5 10 8.5"/>
+                                        <circle cx="17.5" cy="37" r="4"/>
+                                        <path d="M10.5 50c0-3.8 3-6.5 7-6.5 1.5 0 2.9.4 4 1.1"/>
+                                        <circle cx="46.5" cy="37" r="4"/>
+                                        <path d="M53.5 50c0-3.8-3-6.5-7-6.5-1.5 0-2.9.4-4 1.1"/>
+                                    </svg>
+                                </span>
                                 <span class="zb-hub-circle-label">ZXHI FAM</span>
                             </button>
 
-                            <button type="button" data-go-page="address" class="zb-hub-circle-btn zb-stagger" style="--stagger-delay: 340ms;">
-                                <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                                    <path d="M32 51s14-12.6 14-24a14 14 0 1 0-28 0c0 11.4 14 24 14 24Z"/>
-                                    <circle cx="32" cy="27" r="5.5" fill="#DFF1F6"/>
-                                    <ellipse cx="32" cy="53" rx="13" ry="3.2"/>
-                                </svg>
+                            <button type="button" data-go-page="address" class="zb-hub-circle-btn zb-hub-tone-cream zb-glass-card zb-stagger" style="--stagger-delay: 330ms;">
+                                <span class="zb-flutter-icon-tile zb-tile-cream zb-hub-tile-icon" aria-hidden="true">
+                                    <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+                                        <path d="M32 51s14-12.6 14-24a14 14 0 1 0-28 0c0 11.4 14 24 14 24Z"/>
+                                        <circle cx="32" cy="27" r="5.5" fill="#DFF1F6"/>
+                                        <ellipse cx="32" cy="53" rx="13" ry="3.2"/>
+                                    </svg>
+                                </span>
                                 <span class="zb-hub-circle-label">ADDRESS</span>
                             </button>
                         </nav>
@@ -273,33 +320,40 @@
             </section>
 
             <!-- ============================================================
-                 PAGE 2: PRICELIST (SCALLOPED AWNING + PRODUCT GRID)
+                 PAGE 2: PRICELIST (FLUTTER GLASS TOPBAR + AWNING + GRID)
                  ============================================================ -->
             <section id="page-pricelist" class="zb-page" aria-label="Pricelist">
                 <div class="zb-awning" aria-hidden="true">
                     <svg class="zb-awning-svg" viewBox="0 0 1000 110" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
                         <path d="M0,0 H100 V62 A50,42 0 0 1 0,62 Z" fill="#6E340F"/><path d="M10,0 H34 V66 A42,30 0 0 1 10,62 Z" fill="#87451A" fill-opacity="0.35"/>
-                        <path d="M100,0 H200 V62 A50,42 0 0 1 100,62 Z" fill="#FFE8B8"/><path d="M110,0 H134 V66 A42,30 0 0 1 110,62 Z" fill="#FFF6DC" fill-opacity="0.35"/>
+                        <path d="M100,0 H200 V62 A50,42 0 0 1 100,62 Z" fill="#FFF0C4"/><path d="M110,0 H134 V66 A42,30 0 0 1 110,62 Z" fill="#FFFFFF" fill-opacity="0.45"/>
                         <path d="M200,0 H300 V62 A50,42 0 0 1 200,62 Z" fill="#6E340F"/><path d="M210,0 H234 V66 A42,30 0 0 1 210,62 Z" fill="#87451A" fill-opacity="0.35"/>
-                        <path d="M300,0 H400 V62 A50,42 0 0 1 300,62 Z" fill="#FFE8B8"/><path d="M310,0 H334 V66 A42,30 0 0 1 310,62 Z" fill="#FFF6DC" fill-opacity="0.35"/>
+                        <path d="M300,0 H400 V62 A50,42 0 0 1 300,62 Z" fill="#FFF0C4"/><path d="M310,0 H334 V66 A42,30 0 0 1 310,62 Z" fill="#FFFFFF" fill-opacity="0.45"/>
                         <path d="M400,0 H500 V62 A50,42 0 0 1 400,62 Z" fill="#6E340F"/><path d="M410,0 H434 V66 A42,30 0 0 1 410,62 Z" fill="#87451A" fill-opacity="0.35"/>
-                        <path d="M500,0 H600 V62 A50,42 0 0 1 500,62 Z" fill="#FFE8B8"/><path d="M510,0 H534 V66 A42,30 0 0 1 510,62 Z" fill="#FFF6DC" fill-opacity="0.35"/>
+                        <path d="M500,0 H600 V62 A50,42 0 0 1 500,62 Z" fill="#FFF0C4"/><path d="M510,0 H534 V66 A42,30 0 0 1 510,62 Z" fill="#FFFFFF" fill-opacity="0.45"/>
                         <path d="M600,0 H700 V62 A50,42 0 0 1 600,62 Z" fill="#6E340F"/><path d="M610,0 H634 V66 A42,30 0 0 1 610,62 Z" fill="#87451A" fill-opacity="0.35"/>
-                        <path d="M700,0 H800 V62 A50,42 0 0 1 700,62 Z" fill="#FFE8B8"/><path d="M710,0 H734 V66 A42,30 0 0 1 710,62 Z" fill="#FFF6DC" fill-opacity="0.35"/>
+                        <path d="M700,0 H800 V62 A50,42 0 0 1 700,62 Z" fill="#FFF0C4"/><path d="M710,0 H734 V66 A42,30 0 0 1 710,62 Z" fill="#FFFFFF" fill-opacity="0.45"/>
                         <path d="M800,0 H900 V62 A50,42 0 0 1 800,62 Z" fill="#6E340F"/><path d="M810,0 H834 V66 A42,30 0 0 1 810,62 Z" fill="#87451A" fill-opacity="0.35"/>
-                        <path d="M900,0 H1000 V62 A50,42 0 0 1 900,62 Z" fill="#FFE8B8"/><path d="M910,0 H934 V66 A42,30 0 0 1 910,62 Z" fill="#FFF6DC" fill-opacity="0.35"/>
+                        <path d="M900,0 H1000 V62 A50,42 0 0 1 900,62 Z" fill="#FFF0C4"/><path d="M910,0 H934 V66 A42,30 0 0 1 910,62 Z" fill="#FFFFFF" fill-opacity="0.45"/>
                     </svg>
                 </div>
 
                 <header class="zb-subpage-header">
-                    <div class="zb-stagger zb-title-pill" style="--stagger-delay: 40ms;">PRICELIST</div>
-
-                    <div class="zb-desktop-nav hidden items-center gap-1 p-1 rounded-full bg-white/45 border border-white/80 backdrop-blur-md shadow-sm">
-                        <button type="button" data-go-page="hub" data-nav-pill="hub" class="zb-chip !py-1 !px-3 !text-xs !border-transparent">Hub</button>
-                        <button type="button" data-go-page="pricelist" data-nav-pill="pricelist" class="zb-chip !py-1 !px-3 !text-xs !border-transparent">Pricelist</button>
-                        <button type="button" data-go-page="notes" data-nav-pill="notes" class="zb-chip !py-1 !px-3 !text-xs !border-transparent">Notes</button>
-                        <button type="button" data-go-page="family" data-nav-pill="family" class="zb-chip !py-1 !px-3 !text-xs !border-transparent">Zxhi Fam</button>
-                        <button type="button" data-go-page="address" data-nav-pill="address" class="zb-chip !py-1 !px-3 !text-xs !border-transparent">Address</button>
+                    <!-- Exact Flutter Floating Glass Header Bar -->
+                    <div class="zb-flutter-topbar zb-glass-card zb-stagger" style="--stagger-delay: 40ms;">
+                        <button type="button" data-go-page="hub" class="zb-topbar-brand" title="Back to Home Hub">
+                            <img data-brand-src="logo_url" src="./assets/images/zxhi-logo.png" alt="Zhxi Bakes" class="zb-topbar-logo">
+                        </button>
+                        <div class="zb-topbar-title">
+                            <span class="zb-flutter-icon-tile zb-tile-lemon zb-tile-sm" aria-hidden="true">
+                                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M4 13h16l-1.5 7h-13L4 13Z"/><path d="M6 13c0-3.2 2.7-6 6-6s6 2.8 6 6"/><circle cx="12" cy="5" r="1.6" fill="currentColor" stroke="none"/></svg>
+                            </span>
+                            <span class="zb-heading text-base sm:text-xl text-zb-cocoa">PRICELIST</span>
+                        </div>
+                        <button type="button" data-open-bag class="zb-flutter-bag-pill">
+                            <svg class="w-3.5 h-3.5 text-zb-blue shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M6 8h12l-1 12a2 2 0 0 1-2 1.8H9a2 2 0 0 1-2-1.8L6 8Z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>
+                            <span data-bag-badge>Order Bag</span>
+                        </button>
                     </div>
 
                     <div class="zb-stagger w-full max-w-[980px] flex flex-wrap items-center justify-center sm:justify-between gap-2 pt-0.5" style="--stagger-delay: 90ms;">
@@ -314,38 +368,59 @@
                     <div id="pricelist-product-grid" class="zb-product-grid"></div>
                 </div>
 
+                <!-- Exact Flutter _GlassBottomNavBar -->
                 <footer class="zb-subpage-footer">
-                    <button type="button" data-go-page="hub" aria-label="Back to Brochure Home Hub" title="Back to Home Hub (Esc)" class="zb-home-btn">
-                        <svg class="w-6 h-6" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.71 3.29a1 1 0 0 0-1.42 0l-8 8a1 1 0 0 0 1.42 1.42L5 12.41V19a2 2 0 0 0 2 2h3a1 1 0 0 0 1-1v-4h2v4a1 1 0 0 0 1 1h3a2 2 0 0 0 2-2v-6.59l.29.3a1 1 0 0 0 1.42-1.42l-8-8Z"/></svg>
-                    </button>
-                    <button type="button" data-open-bag class="inline-flex items-center gap-2 rounded-full px-4 py-2.5 text-xs sm:text-sm font-bold text-white bg-zb-cocoa hover:bg-[#57270A] border border-white/40 shadow-md transition active:scale-95 cursor-pointer">
-                        <svg class="w-4 h-4 text-zb-lemon shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8h12l-1 12a2 2 0 0 1-2 1.8H9a2 2 0 0 1-2-1.8L6 8Z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>
-                        <span data-bag-badge>Order Bag</span>
-                    </button>
+                    <nav class="zb-flutter-bottom-nav zb-glass-card" aria-label="Brochure Navigation">
+                        <button type="button" data-go-page="hub" data-nav-pill="hub" class="zb-flutter-nav-item">
+                            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.71 3.29a1 1 0 0 0-1.42 0l-8 8a1 1 0 0 0 1.42 1.42L5 12.41V19a2 2 0 0 0 2 2h3a1 1 0 0 0 1-1v-4h2v4a1 1 0 0 0 1 1h3a2 2 0 0 0 2-2v-6.59l.29.3a1 1 0 0 0 1.42-1.42l-8-8Z"/></svg>
+                            <span>Hub</span>
+                        </button>
+                        <button type="button" data-go-page="pricelist" data-nav-pill="pricelist" class="zb-flutter-nav-item">
+                            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M4 13h16l-1.5 7h-13L4 13Z"/><path d="M6 13c0-3.2 2.7-6 6-6s6 2.8 6 6"/></svg>
+                            <span>Menu</span>
+                        </button>
+                        <button type="button" data-go-page="notes" data-nav-pill="notes" class="zb-flutter-nav-item">
+                            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="5" y="4" width="14" height="16" rx="2.5"/><path d="M9 9h6M9 13h6M9 17h4"/></svg>
+                            <span>Notes</span>
+                        </button>
+                        <button type="button" data-go-page="family" data-nav-pill="family" class="zb-flutter-nav-item">
+                            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 3l2.2 4.5 5 .7-3.6 3.5.9 5-4.5-2.4-4.5 2.4.9-5-3.6-3.5 5-.7L12 3Z"/></svg>
+                            <span>Fam</span>
+                        </button>
+                        <button type="button" data-go-page="address" data-nav-pill="address" class="zb-flutter-nav-item">
+                            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 21s7-6.2 7-11.5a7 7 0 1 0-14 0C5 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.2"/></svg>
+                            <span>Visit</span>
+                        </button>
+                    </nav>
                 </footer>
             </section>
 
             <!-- ============================================================
-                 PAGE 3: NOTES (DASHED GLASS CLIPBOARD CARD)
+                 PAGE 3: NOTES (FLUTTER GLASS CLIPBOARD + ICON TILES)
                  ============================================================ -->
             <section id="page-notes" class="zb-page" aria-label="Ordering Notes">
-                <header class="zb-subpage-header pt-4 sm:pt-5">
-                    <div class="zb-stagger zb-title-pill-dashed" style="--stagger-delay: 40ms;">
-                        <span>NOTES</span>
-                    </div>
-                    <div class="zb-desktop-nav hidden items-center gap-1 p-1 rounded-full bg-white/45 border border-white/80 backdrop-blur-md shadow-sm">
-                        <button type="button" data-go-page="hub" data-nav-pill="hub" class="zb-chip !py-1 !px-3 !text-xs !border-transparent">Hub</button>
-                        <button type="button" data-go-page="pricelist" data-nav-pill="pricelist" class="zb-chip !py-1 !px-3 !text-xs !border-transparent">Pricelist</button>
-                        <button type="button" data-go-page="notes" data-nav-pill="notes" class="zb-chip !py-1 !px-3 !text-xs !border-transparent">Notes</button>
-                        <button type="button" data-go-page="family" data-nav-pill="family" class="zb-chip !py-1 !px-3 !text-xs !border-transparent">Zxhi Fam</button>
-                        <button type="button" data-go-page="address" data-nav-pill="address" class="zb-chip !py-1 !px-3 !text-xs !border-transparent">Address</button>
+                <header class="zb-subpage-header pt-3 sm:pt-4">
+                    <div class="zb-flutter-topbar zb-glass-card zb-stagger" style="--stagger-delay: 40ms;">
+                        <button type="button" data-go-page="hub" class="zb-topbar-brand" title="Back to Home Hub">
+                            <img data-brand-src="logo_url" src="./assets/images/zxhi-logo.png" alt="Zhxi Bakes" class="zb-topbar-logo">
+                        </button>
+                        <div class="zb-topbar-title">
+                            <span class="zb-flutter-icon-tile zb-tile-ice zb-tile-sm" aria-hidden="true">
+                                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="5" y="4" width="14" height="16" rx="2.5"/><path d="M9 9h6M9 13h6M9 17h4"/></svg>
+                            </span>
+                            <span class="zb-heading text-base sm:text-xl text-zb-cocoa">NOTES</span>
+                        </div>
+                        <button type="button" data-open-bag class="zb-flutter-bag-pill">
+                            <svg class="w-3.5 h-3.5 text-zb-blue shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M6 8h12l-1 12a2 2 0 0 1-2 1.8H9a2 2 0 0 1-2-1.8L6 8Z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>
+                            <span data-bag-badge>Order Bag</span>
+                        </button>
                     </div>
                 </header>
 
                 <div class="zb-subpage-scroll">
                     <div class="zb-notes-clipboard zb-stagger" style="--stagger-delay: 110ms;">
                         <div class="zb-notes-clip-tab">
-                            <svg class="w-7 h-7 text-zb-lemon shrink-0" viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <svg class="w-6 h-6 text-zb-lemon shrink-0" viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                                 <path d="M5 15h26l-2.5 14h-21L5 15Z" fill="rgba(255,245,210,0.18)"/>
                                 <path d="M3 15l5-6h20l5 6"/>
                                 <circle cx="13" cy="12" r="3" fill="#DBAC6D"/>
@@ -374,7 +449,7 @@
                                 <img
                                     data-brand-src="pastry_cluster_url"
                                     src="./assets/images/pastry-assortment.png"
-                                    alt="Zxhi Bakes assorted oven-baked pastries"
+                                    alt="Zhxi Bakes assorted oven-baked pastries"
                                     class="zb-notes-pastry-img h-auto drop-shadow-md shrink-0 -mb-2 sm:-mr-3 pointer-events-none select-none"
                                     loading="lazy"
                                 >
@@ -384,67 +459,86 @@
                 </div>
 
                 <footer class="zb-subpage-footer">
-                    <button type="button" data-go-page="hub" aria-label="Back to Brochure Home Hub" title="Back to Home Hub (Esc)" class="zb-home-btn">
-                        <svg class="w-6 h-6" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.71 3.29a1 1 0 0 0-1.42 0l-8 8a1 1 0 0 0 1.42 1.42L5 12.41V19a2 2 0 0 0 2 2h3a1 1 0 0 0 1-1v-4h2v4a1 1 0 0 0 1 1h3a2 2 0 0 0 2-2v-6.59l.29.3a1 1 0 0 0 1.42-1.42l-8-8Z"/></svg>
-                    </button>
-                    <button type="button" data-open-bag class="inline-flex items-center gap-2 rounded-full px-4 py-2.5 text-xs sm:text-sm font-bold text-white bg-zb-cocoa hover:bg-[#57270A] border border-white/40 shadow-md transition active:scale-95 cursor-pointer">
-                        <svg class="w-4 h-4 text-zb-lemon shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8h12l-1 12a2 2 0 0 1-2 1.8H9a2 2 0 0 1-2-1.8L6 8Z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>
-                        <span data-bag-badge>Order Bag</span>
-                    </button>
+                    <nav class="zb-flutter-bottom-nav zb-glass-card" aria-label="Brochure Navigation">
+                        <button type="button" data-go-page="hub" data-nav-pill="hub" class="zb-flutter-nav-item">
+                            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.71 3.29a1 1 0 0 0-1.42 0l-8 8a1 1 0 0 0 1.42 1.42L5 12.41V19a2 2 0 0 0 2 2h3a1 1 0 0 0 1-1v-4h2v4a1 1 0 0 0 1 1h3a2 2 0 0 0 2-2v-6.59l.29.3a1 1 0 0 0 1.42-1.42l-8-8Z"/></svg>
+                            <span>Hub</span>
+                        </button>
+                        <button type="button" data-go-page="pricelist" data-nav-pill="pricelist" class="zb-flutter-nav-item">
+                            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M4 13h16l-1.5 7h-13L4 13Z"/><path d="M6 13c0-3.2 2.7-6 6-6s6 2.8 6 6"/></svg>
+                            <span>Menu</span>
+                        </button>
+                        <button type="button" data-go-page="notes" data-nav-pill="notes" class="zb-flutter-nav-item">
+                            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="5" y="4" width="14" height="16" rx="2.5"/><path d="M9 9h6M9 13h6M9 17h4"/></svg>
+                            <span>Notes</span>
+                        </button>
+                        <button type="button" data-go-page="family" data-nav-pill="family" class="zb-flutter-nav-item">
+                            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 3l2.2 4.5 5 .7-3.6 3.5.9 5-4.5-2.4-4.5 2.4.9-5-3.6-3.5 5-.7L12 3Z"/></svg>
+                            <span>Fam</span>
+                        </button>
+                        <button type="button" data-go-page="address" data-nav-pill="address" class="zb-flutter-nav-item">
+                            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 21s7-6.2 7-11.5a7 7 0 1 0-14 0C5 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.2"/></svg>
+                            <span>Visit</span>
+                        </button>
+                    </nav>
                 </footer>
             </section>
 
             <!-- ============================================================
-                 PAGE 4: ZXHI FAM (OUR STORY + SWEET REVIEWS)
+                 PAGE 4: ZXHI FAM (FLUTTER HERO GRADIENT + METRICS + REVIEWS)
                  ============================================================ -->
             <section id="page-family" class="zb-page" aria-label="Zxhi Fam Story and Reviews">
-                <header class="zb-subpage-header pt-4 sm:pt-5">
-                    <div class="zb-stagger zb-title-pill" style="--stagger-delay: 40ms;">
-                        <span class="text-amber-500 text-base">★</span>
-                        <span>ZXHI FAM</span>
-                        <span class="text-amber-500 text-base">★</span>
-                    </div>
-                    <div class="zb-desktop-nav hidden items-center gap-1 p-1 rounded-full bg-white/45 border border-white/80 backdrop-blur-md shadow-sm">
-                        <button type="button" data-go-page="hub" data-nav-pill="hub" class="zb-chip !py-1 !px-3 !text-xs !border-transparent">Hub</button>
-                        <button type="button" data-go-page="pricelist" data-nav-pill="pricelist" class="zb-chip !py-1 !px-3 !text-xs !border-transparent">Pricelist</button>
-                        <button type="button" data-go-page="notes" data-nav-pill="notes" class="zb-chip !py-1 !px-3 !text-xs !border-transparent">Notes</button>
-                        <button type="button" data-go-page="family" data-nav-pill="family" class="zb-chip !py-1 !px-3 !text-xs !border-transparent">Zxhi Fam</button>
-                        <button type="button" data-go-page="address" data-nav-pill="address" class="zb-chip !py-1 !px-3 !text-xs !border-transparent">Address</button>
+                <header class="zb-subpage-header pt-3 sm:pt-4">
+                    <div class="zb-flutter-topbar zb-glass-card zb-stagger" style="--stagger-delay: 40ms;">
+                        <button type="button" data-go-page="hub" class="zb-topbar-brand" title="Back to Home Hub">
+                            <img data-brand-src="logo_url" src="./assets/images/zxhi-logo.png" alt="Zhxi Bakes" class="zb-topbar-logo">
+                        </button>
+                        <div class="zb-topbar-title">
+                            <span class="zb-flutter-icon-tile zb-tile-peach zb-tile-sm" aria-hidden="true">
+                                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 3l2.2 4.5 5 .7-3.6 3.5.9 5-4.5-2.4-4.5 2.4.9-5-3.6-3.5 5-.7L12 3Z"/></svg>
+                            </span>
+                            <span class="zb-heading text-base sm:text-xl text-zb-cocoa">ZXHI FAM</span>
+                        </div>
+                        <button type="button" data-open-bag class="zb-flutter-bag-pill">
+                            <svg class="w-3.5 h-3.5 text-zb-blue shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M6 8h12l-1 12a2 2 0 0 1-2 1.8H9a2 2 0 0 1-2-1.8L6 8Z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>
+                            <span data-bag-badge>Order Bag</span>
+                        </button>
                     </div>
                 </header>
 
                 <div class="zb-subpage-scroll">
                     <div class="max-w-[960px] mx-auto zb-family-split">
-                        <div class="zb-stagger zb-glass-cream rounded-[28px] p-5 sm:p-6 space-y-4" style="--stagger-delay: 100ms;">
-                            <div class="flex items-center gap-3.5">
-                                <img
-                                    data-brand-src="logo_url"
-                                    src="./assets/images/zxhi-logo.jpg"
-                                    alt="Zxhi Bakes"
-                                    class="w-16 h-16 rounded-[20px] object-cover border-2 border-white shadow-md shrink-0"
-                                >
-                                <div>
-                                    <span class="inline-block px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-zb-lemon/75 text-zb-cocoa mb-1">
-                                        Home-Baked Craft
-                                    </span>
-                                    <h3 data-brand-text="story_headline" class="zb-heading text-xl sm:text-2xl text-zb-cocoa-dark">
-                                        Baked warm, shared with joy
-                                    </h3>
+                        <!-- Exact Flutter _Hero Cream-to-Ice Card + 3 Pastel Metric Glass Cards -->
+                        <div class="zb-stagger zb-flutter-hero p-5 sm:p-6 space-y-4" style="--stagger-delay: 100ms;">
+                            <div class="flex flex-col items-center text-center gap-2.5">
+                                <div class="zb-glass-card zb-story-logo-pill">
+                                    <img
+                                        data-brand-src="logo_url"
+                                        src="./assets/images/zxhi-logo.png"
+                                        alt="Zhxi Bakes"
+                                        class="zb-story-logo-img"
+                                    >
                                 </div>
+                                <span class="inline-block px-3 py-0.5 rounded-full text-[11px] font-bold bg-zb-lemon/75 text-zb-cocoa border border-white">
+                                    Home-Baked Craft
+                                </span>
+                                <h3 data-brand-text="story_headline" class="zb-heading text-xl sm:text-2xl text-zb-cocoa-dark">
+                                    Baked warm, shared with joy
+                                </h3>
                             </div>
 
-                            <p data-brand-text="story_body" class="text-sm text-zb-ink/90 leading-relaxed"></p>
+                            <p data-brand-text="story_body" class="text-sm text-zb-ink/90 leading-relaxed text-center sm:text-left"></p>
 
-                            <div class="grid grid-cols-3 gap-2 pt-1">
-                                <div class="rounded-2xl bg-white/75 border border-white p-2.5 text-center">
+                            <div class="grid grid-cols-3 gap-2.5 pt-1">
+                                <div class="zb-glass-cream zb-metric-mini">
                                     <p class="zb-heading text-lg text-zb-cocoa">100%</p>
                                     <p class="text-[11px] font-semibold text-zb-muted">Baked Fresh</p>
                                 </div>
-                                <div class="rounded-2xl bg-white/75 border border-white p-2.5 text-center">
+                                <div class="zb-glass-ice zb-metric-mini">
                                     <p class="zb-heading text-lg text-zb-blue-deep">90g+</p>
                                     <p class="text-[11px] font-semibold text-zb-muted">Chunky Size</p>
                                 </div>
-                                <div class="rounded-2xl bg-white/75 border border-white p-2.5 text-center">
+                                <div class="zb-glass-peach zb-metric-mini">
                                     <p class="zb-heading text-lg text-amber-600">5.0 ★</p>
                                     <p class="text-[11px] font-semibold text-zb-muted">Fam Rated</p>
                                 </div>
@@ -455,7 +549,7 @@
                             <div class="flex flex-wrap items-center justify-between gap-2">
                                 <div>
                                     <h3 class="zb-heading text-lg sm:text-xl text-zb-cocoa-dark">Sweet Love from Customers</h3>
-                                    <p class="text-xs text-zb-muted">Tried our cookies or bento cakes? Drop a note below!</p>
+                                    <p class="text-xs text-zb-muted">Tried our pastries or bento cakes? Drop a note below!</p>
                                 </div>
                                 <button id="zb-toggle-review-form" type="button" class="inline-flex items-center gap-1.5 rounded-full bg-zb-lemon hover:bg-[#F4D01C] text-zb-cocoa font-bold text-xs px-4 py-2 border border-white shadow-sm transition active:scale-95 cursor-pointer">
                                     Leave a Sweet Note
@@ -482,7 +576,7 @@
                                             </div>
                                         </div>
                                     </div>
-                                    <textarea name="message" required rows="2" maxlength="400" placeholder="Tell us what you loved about your Zxhi Bakes box..." class="zb-input !py-2 !text-xs resize-none"></textarea>
+                                    <textarea name="message" required rows="2" maxlength="400" placeholder="Tell us what you loved about your Zhxi Bakes box..." class="zb-input !py-2 !text-xs resize-none"></textarea>
                                     <button type="submit" class="w-full rounded-full bg-zb-cocoa hover:bg-[#57270A] text-white text-xs font-bold py-2.5 shadow transition cursor-pointer">
                                         Post Sweet Note
                                     </button>
@@ -495,35 +589,57 @@
                 </div>
 
                 <footer class="zb-subpage-footer">
-                    <button type="button" data-go-page="hub" aria-label="Back to Brochure Home Hub" title="Back to Home Hub (Esc)" class="zb-home-btn">
-                        <svg class="w-6 h-6" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.71 3.29a1 1 0 0 0-1.42 0l-8 8a1 1 0 0 0 1.42 1.42L5 12.41V19a2 2 0 0 0 2 2h3a1 1 0 0 0 1-1v-4h2v4a1 1 0 0 0 1 1h3a2 2 0 0 0 2-2v-6.59l.29.3a1 1 0 0 0 1.42-1.42l-8-8Z"/></svg>
-                    </button>
-                    <button type="button" data-open-bag class="inline-flex items-center gap-2 rounded-full px-4 py-2.5 text-xs sm:text-sm font-bold text-white bg-zb-cocoa hover:bg-[#57270A] border border-white/40 shadow-md transition active:scale-95 cursor-pointer">
-                        <svg class="w-4 h-4 text-zb-lemon shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8h12l-1 12a2 2 0 0 1-2 1.8H9a2 2 0 0 1-2-1.8L6 8Z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>
-                        <span data-bag-badge>Order Bag</span>
-                    </button>
+                    <nav class="zb-flutter-bottom-nav zb-glass-card" aria-label="Brochure Navigation">
+                        <button type="button" data-go-page="hub" data-nav-pill="hub" class="zb-flutter-nav-item">
+                            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.71 3.29a1 1 0 0 0-1.42 0l-8 8a1 1 0 0 0 1.42 1.42L5 12.41V19a2 2 0 0 0 2 2h3a1 1 0 0 0 1-1v-4h2v4a1 1 0 0 0 1 1h3a2 2 0 0 0 2-2v-6.59l.29.3a1 1 0 0 0 1.42-1.42l-8-8Z"/></svg>
+                            <span>Hub</span>
+                        </button>
+                        <button type="button" data-go-page="pricelist" data-nav-pill="pricelist" class="zb-flutter-nav-item">
+                            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M4 13h16l-1.5 7h-13L4 13Z"/><path d="M6 13c0-3.2 2.7-6 6-6s6 2.8 6 6"/></svg>
+                            <span>Menu</span>
+                        </button>
+                        <button type="button" data-go-page="notes" data-nav-pill="notes" class="zb-flutter-nav-item">
+                            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="5" y="4" width="14" height="16" rx="2.5"/><path d="M9 9h6M9 13h6M9 17h4"/></svg>
+                            <span>Notes</span>
+                        </button>
+                        <button type="button" data-go-page="family" data-nav-pill="family" class="zb-flutter-nav-item">
+                            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 3l2.2 4.5 5 .7-3.6 3.5.9 5-4.5-2.4-4.5 2.4.9-5-3.6-3.5 5-.7L12 3Z"/></svg>
+                            <span>Fam</span>
+                        </button>
+                        <button type="button" data-go-page="address" data-nav-pill="address" class="zb-flutter-nav-item">
+                            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 21s7-6.2 7-11.5a7 7 0 1 0-14 0C5 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.2"/></svg>
+                            <span>Visit</span>
+                        </button>
+                    </nav>
                 </footer>
             </section>
 
             <!-- ============================================================
-                 PAGE 5: ADDRESS (CURVED ARCH + 3D STORE CARDS + SHOP NOW)
+                 PAGE 5: ADDRESS (FLUTTER GLASS CARDS + 3D STORES + SHOP NOW)
                  ============================================================ -->
             <section id="page-address" class="zb-page" aria-label="Address and Shop Now">
                 <div class="zb-arch-top" aria-hidden="true">
                     <svg class="w-full h-full block" viewBox="0 0 1000 80" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
-                        <path d="M0,0 H1000 V68 Q500,-18 0,68 Z" fill="#442B1D" fill-opacity="0.90"/>
-                        <path d="M0,74 Q500,-10 1000,74" fill="none" stroke="#6E340F" stroke-width="3" stroke-opacity="0.45"/>
+                        <path d="M0,0 H1000 V68 Q500,-18 0,68 Z" fill="#6E340F" fill-opacity="0.16"/>
+                        <path d="M0,70 Q500,-14 1000,70" fill="none" stroke="#FFFFFF" stroke-width="2.5" stroke-opacity="0.85"/>
                     </svg>
                 </div>
 
-                <header class="zb-subpage-header pt-7 sm:pt-8">
-                    <div class="zb-stagger zb-title-pill" style="--stagger-delay: 40ms;">ADDRESS</div>
-                    <div class="zb-desktop-nav hidden items-center gap-1 p-1 rounded-full bg-white/45 border border-white/80 backdrop-blur-md shadow-sm">
-                        <button type="button" data-go-page="hub" data-nav-pill="hub" class="zb-chip !py-1 !px-3 !text-xs !border-transparent">Hub</button>
-                        <button type="button" data-go-page="pricelist" data-nav-pill="pricelist" class="zb-chip !py-1 !px-3 !text-xs !border-transparent">Pricelist</button>
-                        <button type="button" data-go-page="notes" data-nav-pill="notes" class="zb-chip !py-1 !px-3 !text-xs !border-transparent">Notes</button>
-                        <button type="button" data-go-page="family" data-nav-pill="family" class="zb-chip !py-1 !px-3 !text-xs !border-transparent">Zxhi Fam</button>
-                        <button type="button" data-go-page="address" data-nav-pill="address" class="zb-chip !py-1 !px-3 !text-xs !border-transparent">Address</button>
+                <header class="zb-subpage-header pt-4 sm:pt-5">
+                    <div class="zb-flutter-topbar zb-glass-card zb-stagger" style="--stagger-delay: 40ms;">
+                        <button type="button" data-go-page="hub" class="zb-topbar-brand" title="Back to Home Hub">
+                            <img data-brand-src="logo_url" src="./assets/images/zxhi-logo.png" alt="Zhxi Bakes" class="zb-topbar-logo">
+                        </button>
+                        <div class="zb-topbar-title">
+                            <span class="zb-flutter-icon-tile zb-tile-cream zb-tile-sm" aria-hidden="true">
+                                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 21s7-6.2 7-11.5a7 7 0 1 0-14 0C5 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.2"/></svg>
+                            </span>
+                            <span class="zb-heading text-base sm:text-xl text-zb-cocoa">ADDRESS</span>
+                        </div>
+                        <button type="button" data-open-bag class="zb-flutter-bag-pill">
+                            <svg class="w-3.5 h-3.5 text-zb-blue shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M6 8h12l-1 12a2 2 0 0 1-2 1.8H9a2 2 0 0 1-2-1.8L6 8Z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>
+                            <span data-bag-badge>Order Bag</span>
+                        </button>
                     </div>
                 </header>
 
@@ -548,7 +664,7 @@
                             </div>
 
                             <p class="text-xs sm:text-sm text-zb-muted max-w-xs">
-                                Order fresh cookie boxes &amp; bento cakes through your favorite channel, or build a ready-to-send brochure order summary.
+                                Order fresh pastry boxes &amp; bento cakes through your favorite channel, or build a ready-to-send brochure order summary.
                             </p>
 
                             <div id="address-channel-grid" class="w-full grid grid-cols-2 gap-2.5 sm:gap-3"></div>
@@ -562,13 +678,28 @@
                 </div>
 
                 <footer class="zb-subpage-footer">
-                    <button type="button" data-go-page="hub" aria-label="Back to Brochure Home Hub" title="Back to Home Hub (Esc)" class="zb-home-btn">
-                        <svg class="w-6 h-6" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.71 3.29a1 1 0 0 0-1.42 0l-8 8a1 1 0 0 0 1.42 1.42L5 12.41V19a2 2 0 0 0 2 2h3a1 1 0 0 0 1-1v-4h2v4a1 1 0 0 0 1 1h3a2 2 0 0 0 2-2v-6.59l.29.3a1 1 0 0 0 1.42-1.42l-8-8Z"/></svg>
-                    </button>
-                    <button type="button" data-open-bag class="inline-flex items-center gap-2 rounded-full px-4 py-2.5 text-xs sm:text-sm font-bold text-white bg-zb-cocoa hover:bg-[#57270A] border border-white/40 shadow-md transition active:scale-95 cursor-pointer">
-                        <svg class="w-4 h-4 text-zb-lemon shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8h12l-1 12a2 2 0 0 1-2 1.8H9a2 2 0 0 1-2-1.8L6 8Z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>
-                        <span data-bag-badge>Order Bag</span>
-                    </button>
+                    <nav class="zb-flutter-bottom-nav zb-glass-card" aria-label="Brochure Navigation">
+                        <button type="button" data-go-page="hub" data-nav-pill="hub" class="zb-flutter-nav-item">
+                            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.71 3.29a1 1 0 0 0-1.42 0l-8 8a1 1 0 0 0 1.42 1.42L5 12.41V19a2 2 0 0 0 2 2h3a1 1 0 0 0 1-1v-4h2v4a1 1 0 0 0 1 1h3a2 2 0 0 0 2-2v-6.59l.29.3a1 1 0 0 0 1.42-1.42l-8-8Z"/></svg>
+                            <span>Hub</span>
+                        </button>
+                        <button type="button" data-go-page="pricelist" data-nav-pill="pricelist" class="zb-flutter-nav-item">
+                            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M4 13h16l-1.5 7h-13L4 13Z"/><path d="M6 13c0-3.2 2.7-6 6-6s6 2.8 6 6"/></svg>
+                            <span>Menu</span>
+                        </button>
+                        <button type="button" data-go-page="notes" data-nav-pill="notes" class="zb-flutter-nav-item">
+                            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="5" y="4" width="14" height="16" rx="2.5"/><path d="M9 9h6M9 13h6M9 17h4"/></svg>
+                            <span>Notes</span>
+                        </button>
+                        <button type="button" data-go-page="family" data-nav-pill="family" class="zb-flutter-nav-item">
+                            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 3l2.2 4.5 5 .7-3.6 3.5.9 5-4.5-2.4-4.5 2.4.9-5-3.6-3.5 5-.7L12 3Z"/></svg>
+                            <span>Fam</span>
+                        </button>
+                        <button type="button" data-go-page="address" data-nav-pill="address" class="zb-flutter-nav-item">
+                            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 21s7-6.2 7-11.5a7 7 0 1 0-14 0C5 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.2"/></svg>
+                            <span>Visit</span>
+                        </button>
+                    </nav>
                 </footer>
             </section>
         </main>

@@ -55,18 +55,15 @@
         }
     }
 
-    function cookieBulletSvg() {
-        return `<svg class="w-7 h-7" viewBox="0 0 32 32" fill="none">
-            <circle cx="16" cy="16" r="13" fill="#E3A857" stroke="#6E340F" stroke-width="1.6"/>
-            <circle cx="10.5" cy="10.5" r="1.7" fill="#5A280A"/>
-            <circle cx="21.5" cy="10" r="1.5" fill="#5A280A"/>
-            <circle cx="9.5" cy="19.5" r="1.6" fill="#5A280A"/>
-            <circle cx="22.5" cy="20" r="1.8" fill="#5A280A"/>
-            <circle cx="16" cy="24" r="1.4" fill="#5A280A"/>
-            <circle cx="13" cy="15.2" r="1.1" fill="#442B1D"/>
-            <circle cx="19" cy="15.2" r="1.1" fill="#442B1D"/>
-            <path d="M14.3 17.7c.9.9 2.5.9 3.4 0" stroke="#442B1D" stroke-width="1.3" stroke-linecap="round"/>
-        </svg>`;
+    function noteIconSvg(index) {
+        const icons = [
+            `<svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8h12l-1 12a2 2 0 0 1-2 1.8H9a2 2 0 0 1-2-1.8L6 8Z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>`,
+            `<svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M4 13h16l-1.5 7h-13L4 13Z"/><path d="M6 13c0-3.2 2.7-6 6-6s6 2.8 6 6"/><circle cx="12" cy="5" r="1.4" fill="currentColor" stroke="none"/></svg>`,
+            `<svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>`,
+            `<svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>`,
+            `<svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s7-6.2 7-11.5a7 7 0 1 0-14 0C5 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.2"/></svg>`,
+        ];
+        return icons[index % icons.length];
     }
 
     function readHashPage() {
@@ -233,15 +230,16 @@
                 .join('');
         }
 
-        // Notes List
+        // Notes List (Flutter IconTile squircle badges in pastel washes)
         const notesListEl = document.getElementById('notes-items-list');
         if (notesListEl) {
+            const tileTones = ['zb-tile-lemon', 'zb-tile-ice', 'zb-tile-peach', 'zb-tile-cream', 'zb-tile-ice'];
             notesListEl.innerHTML = (payload.notes || [])
                 .map(
                     (note, idx) => `
-                    <li class="zb-stagger flex items-start gap-3 p-2.5 rounded-2xl bg-zb-cream/45 border border-white/80" style="--stagger-delay: ${170 + idx * 55}ms;">
-                        <span class="w-9 h-9 rounded-full bg-zb-cream border border-zb-caramel/45 flex items-center justify-center shrink-0 shadow-xs mt-0.5" aria-hidden="true">
-                            ${cookieBulletSvg()}
+                    <li class="zb-stagger zb-note-item flex items-start gap-3 p-3" style="--stagger-delay: ${170 + idx * 55}ms;">
+                        <span class="zb-flutter-icon-tile ${tileTones[idx % tileTones.length]} zb-tile-md shrink-0 mt-0.5" aria-hidden="true">
+                            ${noteIconSvg(idx)}
                         </span>
                         <div class="min-w-0">
                             <p class="font-bold text-sm sm:text-[15px] text-zb-cocoa-dark leading-snug">${escapeHtml(note.title)}</p>
@@ -511,6 +509,12 @@
             const tag = (e.target?.tagName || '').toLowerCase();
             const typing = tag === 'input' || tag === 'textarea' || tag === 'select';
 
+            if (!introDismissed && (e.key === 'Escape' || e.key === ' ' || e.key === 'Enter')) {
+                e.preventDefault();
+                dismissIntroSplash();
+                return;
+            }
+
             if (e.key === 'Escape') {
                 if (closeAnyOpenModal()) return;
                 if (state.currentPage !== 'cover' && state.currentPage !== 'hub') {
@@ -531,14 +535,103 @@
             }
         });
 
-        requestAnimationFrame(() => {
+        // =====================================================================
+        // 4A. Opening MP4 Splash Animation Controller
+        // =====================================================================
+        const introSplash = document.getElementById('zb-intro-splash');
+        const introVideo = document.getElementById('zb-intro-video');
+        const introSkipBtn = document.getElementById('zb-intro-skip');
+        const introProgressBar = document.getElementById('zb-intro-progress-bar');
+
+        let introDismissed = false;
+        let introFailsafe = null;
+
+        const revealInitialBrochurePage = () => {
             const initialEl = pageEls[state.currentPage] || pageEls.cover;
-            if (initialEl) {
-                initialEl.classList.add('is-active');
-                stage.dataset.page = state.currentPage;
-                updateActiveNavPills(state.currentPage);
+            if (!initialEl) return;
+            initialEl.classList.remove('is-active');
+            void initialEl.offsetWidth;
+            initialEl.classList.add('is-active');
+            stage.dataset.page = state.currentPage;
+            updateActiveNavPills(state.currentPage);
+        };
+
+        const dismissIntroSplash = () => {
+            if (introDismissed) return;
+            introDismissed = true;
+            clearTimeout(introFailsafe);
+            if (introProgressBar) introProgressBar.style.width = '100%';
+            if (introSplash) {
+                introSplash.classList.add('is-exiting');
+                setTimeout(() => {
+                    introSplash.classList.add('is-hidden');
+                    try {
+                        introVideo?.pause();
+                    } catch {
+                        // Ignore pause errors
+                    }
+                }, 540);
+            }
+            revealInitialBrochurePage();
+        };
+
+        const startIntroSplash = () => {
+            if (!introSplash || !introVideo) {
+                revealInitialBrochurePage();
+                return;
+            }
+            const reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+            if (reducedMotion) {
+                introSplash.classList.add('is-hidden');
+                introDismissed = true;
+                revealInitialBrochurePage();
+                return;
+            }
+
+            introDismissed = false;
+            introSplash.classList.remove('is-hidden', 'is-exiting');
+            if (introProgressBar) introProgressBar.style.width = '0%';
+
+            try {
+                introVideo.currentTime = 0;
+                introVideo.muted = true;
+                const playPromise = introVideo.play();
+                if (playPromise && typeof playPromise.catch === 'function') {
+                    playPromise.catch(() => {
+                        // Autoplay blocked -> gracefully reveal brochure after brief brand pause
+                        clearTimeout(introFailsafe);
+                        introFailsafe = setTimeout(dismissIntroSplash, 1600);
+                    });
+                }
+            } catch {
+                dismissIntroSplash();
+                return;
+            }
+
+            clearTimeout(introFailsafe);
+            introFailsafe = setTimeout(dismissIntroSplash, 4400);
+        };
+
+        introVideo?.addEventListener('timeupdate', () => {
+            if (!introProgressBar || !introVideo.duration) return;
+            const pct = Math.min(100, (introVideo.currentTime / introVideo.duration) * 100);
+            introProgressBar.style.width = `${pct.toFixed(1)}%`;
+        });
+        introVideo?.addEventListener('ended', dismissIntroSplash);
+        introVideo?.addEventListener('error', dismissIntroSplash);
+        introSkipBtn?.addEventListener('click', dismissIntroSplash);
+        introSplash?.addEventListener('click', (e) => {
+            if (e.target === introSplash || e.target === introVideo) {
+                dismissIntroSplash();
             }
         });
+
+        document.querySelectorAll('[data-replay-intro]').forEach((btn) => {
+            btn.addEventListener('click', () => startIntroSplash());
+        });
+
+        // Start opening MP4 animation immediately on page load!
+        startIntroSplash();
 
         // =====================================================================
         // 5. Pricelist Category Filtering & Product Detail Modal

@@ -9,3 +9,446 @@
 @media (min-width:640px){.zb-notes-pastry-img{width:11rem}}
 @container brochure (max-height:670px) and (max-width:519px){.zb-cover-cookie-stage{height:33cqh;padding-bottom:6px}.zb-hub-cookie-stack{width:138px}}
 @container brochure (max-height:540px) and (min-width:520px){.zb-cover-cookie-stage{height:76cqh;padding-bottom:0}.zb-cover-cookie-img{width:min(42cqw,74cqh)}.zb-hub-cookie-stack{width:min(30cqw,42cqh)}}
+
+/* ============================================================================
+   OPENING MP4 INTRO SPLASH + CENTERED NEW LOGO + FLUTTER APP GLASSMORPHISM UI
+   ============================================================================ */
+
+/* 1. Full-Viewport Seamless Opening MP4 Intro Splash */
+.zb-intro-splash {
+    position: fixed;
+    inset: 0;
+    z-index: 120;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    background: radial-gradient(circle at 50% 45%, #FEE13A 0%, #FDDE36 62%, #F6D221 100%);
+    opacity: 1;
+    transform: scale(1);
+    transition: opacity 0.52s var(--zb-ease-out), transform 0.56s var(--zb-ease-out), filter 0.52s ease;
+}
+
+.zb-intro-splash.is-exiting {
+    opacity: 0;
+    transform: scale(1.045);
+    filter: blur(8px);
+    pointer-events: none;
+}
+
+.zb-intro-splash.is-hidden {
+    display: none;
+}
+
+.zb-intro-media-wrap {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
+    width: min(82vw, 72dvh, 420px);
+}
+
+.zb-intro-video {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1 / 1;
+    object-fit: contain;
+    border-radius: 36px;
+    display: block;
+    background: #FDDE36;
+}
+
+.zb-intro-progress {
+    width: min(170px, 52%);
+    height: 4px;
+    border-radius: 9999px;
+    background: rgba(110, 52, 15, 0.16);
+    overflow: hidden;
+}
+
+.zb-intro-progress-bar {
+    display: block;
+    height: 100%;
+    width: 0%;
+    border-radius: 9999px;
+    background: #6E340F;
+    transition: width 0.12s linear;
+}
+
+.zb-intro-skip {
+    position: absolute;
+    top: max(16px, env(safe-area-inset-top));
+    right: max(16px, env(safe-area-inset-right));
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 7px 14px;
+    border-radius: 9999px;
+    font-family: 'Fredoka', sans-serif;
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: #6E340F;
+    background: rgba(255, 252, 245, 0.62);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.75);
+    box-shadow: 0 6px 18px rgba(110, 52, 15, 0.10);
+    cursor: pointer;
+    transition: transform 0.2s var(--zb-ease-spring), background 0.2s ease;
+}
+
+.zb-intro-skip:hover {
+    background: rgba(255, 255, 255, 0.88);
+    transform: translateY(-1px);
+}
+
+/* 2. Centered New Calligraphic Logo (Cover + Home Hub) with Smooth Float */
+.zb-corner-controls {
+    position: absolute;
+    top: clamp(10px, 1.8cqh, 18px);
+    right: clamp(12px, 3cqw, 22px);
+    z-index: 22;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.zb-welcome-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 5px 16px 5px 7px;
+    border-radius: 9999px !important;
+}
+
+.zb-logo-centerpiece {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+}
+
+.zb-logo-glass-card {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: clamp(12px, 2.2cqh, 22px) clamp(24px, 5.5cqw, 46px);
+    border-radius: 30px !important;
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.62), rgba(255, 249, 231, 0.42)) !important;
+    animation: zbLogoFloat 4.6s ease-in-out infinite alternate;
+    will-change: transform;
+}
+
+.zb-logo-hero-img {
+    width: clamp(178px, min(58cqw, 26cqh), 320px);
+    height: auto;
+    display: block;
+    filter: drop-shadow(0 8px 16px rgba(110, 52, 15, 0.12));
+}
+
+.zb-hub-logo-wrap {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    margin-top: 2px;
+    animation: zbLogoFloat 5.2s ease-in-out infinite alternate-reverse;
+}
+
+.zb-hub-logo-img {
+    width: clamp(148px, min(46cqw, 18cqh), 240px);
+    height: auto;
+    display: block;
+    filter: drop-shadow(0 6px 14px rgba(110, 52, 15, 0.12));
+}
+
+@keyframes zbLogoFloat {
+    0% { transform: translateY(0px); }
+    100% { transform: translateY(-6px); }
+}
+
+/* 3. Exact Flutter IconTile Squircle Badges (design.dart lines 540-561) */
+.zb-flutter-icon-tile {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    border-radius: 42%;
+    border: 1.2px solid rgba(255, 255, 255, 0.82);
+    box-shadow: 0 4px 10px rgba(110, 52, 15, 0.06);
+}
+
+.zb-tile-xs { width: 26px; height: 26px; }
+.zb-tile-sm { width: 32px; height: 32px; }
+.zb-tile-md { width: 38px; height: 38px; }
+
+.zb-tile-lemon { background: rgba(253, 222, 54, 0.68); color: #6E340F; }
+.zb-tile-ice { background: rgba(223, 241, 246, 0.92); color: #156085; }
+.zb-tile-peach { background: rgba(243, 219, 199, 0.92); color: #6E340F; }
+.zb-tile-cream { background: rgba(255, 245, 210, 0.95); color: #6E340F; }
+
+/* 4. Exact Flutter Glass Pills & Ice-Blue Bag Chip (main.dart lines 597-640) */
+.zb-flutter-pill-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 6px 12px;
+    border-radius: 9999px;
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: #6E340F;
+    background: rgba(255, 255, 255, 0.66);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border: 1px solid rgba(255, 255, 255, 0.88);
+    box-shadow: 0 4px 12px rgba(110, 52, 15, 0.08);
+    cursor: pointer;
+    transition: transform 0.2s var(--zb-ease-spring), background 0.2s ease;
+}
+
+.zb-flutter-pill-btn:hover {
+    background: rgba(255, 255, 255, 0.92);
+    transform: translateY(-1px);
+}
+
+.zb-flutter-bag-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 12px;
+    border-radius: 9999px;
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: #175C7D;
+    background: rgba(223, 241, 246, 0.84);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(34, 153, 209, 0.38);
+    box-shadow: 0 4px 12px rgba(34, 153, 209, 0.12);
+    cursor: pointer;
+    white-space: nowrap;
+    transition: transform 0.2s var(--zb-ease-spring), background 0.2s ease;
+}
+
+.zb-flutter-bag-pill:hover {
+    background: rgba(223, 241, 246, 0.98);
+    transform: translateY(-1px);
+}
+
+/* 5. Exact Flutter Floating Glass Topbar (_Header in main.dart) */
+.zb-flutter-topbar {
+    width: 100%;
+    max-width: 980px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 7px 12px;
+    border-radius: 20px !important;
+}
+
+.zb-topbar-brand {
+    display: inline-flex;
+    align-items: center;
+    padding: 2px 6px;
+    border-radius: 12px;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    transition: transform 0.2s var(--zb-ease-spring);
+}
+
+.zb-topbar-brand:hover {
+    transform: scale(1.05);
+}
+
+.zb-topbar-logo {
+    height: clamp(26px, 4.2cqh, 34px);
+    width: auto;
+    display: block;
+}
+
+.zb-topbar-title {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+}
+
+/* 6. Exact Flutter _GlassBottomNavBar (main.dart lines 686-815) */
+.zb-flutter-bottom-nav {
+    width: 100%;
+    max-width: 540px;
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 4px;
+    padding: 6px;
+    border-radius: 20px !important;
+}
+
+.zb-flutter-nav-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+    padding: 7px 4px;
+    border-radius: 14px;
+    border: 1px solid transparent;
+    background: transparent;
+    color: rgba(68, 43, 29, 0.74);
+    font-family: 'Fredoka', sans-serif;
+    font-size: 0.70rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.22s var(--zb-ease-out);
+}
+
+.zb-flutter-nav-item:hover {
+    color: #6E340F;
+    background: rgba(255, 255, 255, 0.36);
+}
+
+.zb-flutter-nav-item.is-selected {
+    color: #6E340F;
+    background: rgba(253, 222, 54, 0.56);
+    border-color: rgba(255, 255, 255, 0.82);
+    box-shadow: 0 3px 10px rgba(110, 52, 15, 0.08);
+}
+
+.zb-flutter-nav-item.is-tapping {
+    transform: scale(0.92);
+    background: rgba(34, 153, 209, 0.24);
+    border-color: rgba(34, 153, 209, 0.55);
+}
+
+/* 7. Flutter-Aligned Airy Glass Hub Sheet & Tinted Pastel Hub Tiles */
+.zb-hub-sheet.zb-glass-card {
+    border-radius: clamp(28px, 5cqw, 38px) clamp(28px, 5cqw, 38px) 0 0 !important;
+    border-top: 1.5px solid rgba(255, 255, 255, 0.85) !important;
+    border-left: none !important;
+    border-right: none !important;
+    border-bottom: none !important;
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.58) 0%, rgba(255, 251, 240, 0.44) 100%) !important;
+}
+
+.zb-hub-circle-btn.zb-glass-card {
+    border-radius: 9999px !important;
+    border: 1.5px solid rgba(255, 255, 255, 0.88) !important;
+    gap: clamp(5px, 1cqh, 8px);
+}
+
+.zb-hub-tile-icon {
+    width: clamp(46px, min(14cqw, 7.6cqh), 64px);
+    height: clamp(46px, min(14cqw, 7.6cqh), 64px);
+    padding: 8px;
+}
+
+.zb-hub-tile-icon svg {
+    width: 100% !important;
+    height: 100% !important;
+}
+
+.zb-hub-tone-lemon { background: linear-gradient(145deg, rgba(255, 249, 224, 0.78), rgba(255, 255, 255, 0.50)) !important; }
+.zb-hub-tone-ice   { background: linear-gradient(145deg, rgba(228, 244, 250, 0.78), rgba(255, 255, 255, 0.50)) !important; }
+.zb-hub-tone-peach { background: linear-gradient(145deg, rgba(252, 240, 228, 0.78), rgba(255, 255, 255, 0.50)) !important; }
+.zb-hub-tone-cream { background: linear-gradient(145deg, rgba(255, 246, 218, 0.78), rgba(228, 244, 250, 0.46)) !important; }
+
+/* Flutter IconTile Social Buttons */
+.zb-social-square {
+    border-radius: 42% !important;
+    background: rgba(255, 255, 255, 0.62) !important;
+    color: #6E340F !important;
+    border: 1.3px solid rgba(255, 255, 255, 0.90) !important;
+    box-shadow: 0 6px 16px -4px rgba(110, 52, 15, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.92) !important;
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+}
+
+.zb-social-square:hover {
+    background: rgba(253, 222, 54, 0.62) !important;
+    color: #442B1D !important;
+}
+
+/* 8. Exact Flutter _Hero Cream-to-Ice Card & Pastel Metric Cards (dashboard.dart) */
+.zb-flutter-hero {
+    position: relative;
+    border-radius: 30px;
+    background: linear-gradient(135deg, #FFF5D2 0%, #FFF8DF 55%, rgba(223, 241, 246, 0.90) 100%);
+    border: 1.5px solid rgba(255, 255, 255, 0.88);
+    box-shadow: 0 12px 30px -6px rgba(110, 52, 15, 0.10);
+    overflow: hidden;
+}
+
+.zb-story-logo-pill {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 10px 22px;
+    border-radius: 22px !important;
+}
+
+.zb-story-logo-img {
+    height: 54px;
+    width: auto;
+    display: block;
+}
+
+.zb-glass-peach {
+    background: linear-gradient(135deg, rgba(252, 240, 228, 0.88), rgba(252, 240, 228, 0.64));
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1.4px solid rgba(255, 255, 255, 0.88);
+    box-shadow: 0 8px 20px -6px rgba(110, 52, 15, 0.08);
+}
+
+.zb-metric-mini {
+    border-radius: 20px;
+    padding: 10px 8px;
+    text-align: center;
+}
+
+/* Softer Flutter-style borders on Channel Pills & Notes Clipboard */
+.zb-channel-pill {
+    border: 1.4px solid rgba(255, 255, 255, 0.92) !important;
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.84), rgba(255, 255, 255, 0.56)) !important;
+    box-shadow: 0 8px 20px -6px rgba(110, 52, 15, 0.10), inset 0 1px 0 rgba(255, 255, 255, 0.95) !important;
+}
+
+.zb-channel-pill:hover {
+    border-color: rgba(34, 153, 209, 0.55) !important;
+    background: linear-gradient(135deg, rgba(223, 241, 246, 0.90), rgba(255, 255, 255, 0.86)) !important;
+}
+
+.zb-notes-clipboard {
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.82), rgba(255, 255, 255, 0.58)) !important;
+}
+
+.zb-notes-dashed {
+    border-color: rgba(110, 52, 15, 0.28) !important;
+}
+
+/* Compact Landscape & Short Phone Refinements for Centered Logo + Bottom Dock */
+@container brochure (max-height: 540px) and (min-width: 520px) {
+    .zb-logo-hero-img { width: clamp(140px, 34cqh, 210px); }
+    .zb-logo-glass-card { padding: 8px 18px; border-radius: 22px !important; }
+    .zb-hub-logo-img { width: clamp(115px, 28cqh, 175px); }
+    .zb-hub-sheet.zb-glass-card {
+        border-radius: 30px 0 0 30px !important;
+        border-top: none !important;
+        border-left: 1.5px solid rgba(255, 255, 255, 0.86) !important;
+    }
+    .zb-flutter-nav-item { flex-direction: row; gap: 5px; padding: 5px 4px; }
+}
+
+@container brochure (max-height: 670px) and (max-width: 519px) {
+    .zb-logo-hero-img { width: 162px; }
+    .zb-logo-glass-card { padding: 10px 20px; }
+    .zb-hub-logo-img { width: 138px; }
+}
+
+/* Frosted Flutter Glass Note Item Card */
+.zb-note-item {
+    border-radius: 20px;
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.74), rgba(255, 252, 244, 0.54));
+    border: 1.2px solid rgba(255, 255, 255, 0.90);
+    box-shadow: 0 4px 14px -4px rgba(110, 52, 15, 0.06), inset 0 1px 0 rgba(255, 255, 255, 0.85);
+}
