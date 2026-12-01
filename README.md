@@ -1,32 +1,45 @@
-# Zxhi Bakes — Interactive Digital Brochure Website
+# Zxhi Bakes — Static Interactive Digital Brochure
 
-A standalone, customer-facing **Laravel 12** dynamic brochure web app matching the **Zxhi Bakes** mobile theme (`Baloo 2`, `Fredoka`, `#FFF5D2`, `#FDDE36`, `#2299D1`, `#6E340F`, `#442B1D`) and frosted glassmorphism design. Completely separate from `admin/`.
+A pure static, zero-backend, zero-database interactive digital brochure for **Zxhi Bakes**, ready to deploy directly to **GitHub Pages** (`https://pactorjr.github.io/zxhi-bakes/`).
 
-## Highlights
+Built to match the **Zxhi Bakes** mobile glassmorphism theme (`Baloo 2`, `Fredoka`, `#FFF5D2`, `#FDDE36`, `#2299D1`, `#6E340F`, `#442B1D`) with choreographed animations and fluid responsiveness across every device height and width.
 
-- **Interactive Brochure Flow** (inspired by your reference screenshots & `.mp4`):
-  - **Cover (`/`):** Glossy chocolate drip banner, frosted `Welcome` pill with the Zxhi Bakes emblem, display wordmark, tactile `OPEN` button, and floating hero cookie.
-  - **Home Hub (`/hub`):** Floating cookie stack with a sliding frosted glass sheet containing 4 social quick-links and 4 circular interactive tiles (`PRICELIST`, `NOTES`, `ZXHI FAM`, `ADDRESS`) with sky-blue tap feedback.
-  - **Pricelist (`/pricelist`):** Sliding scalloped cocoa/cream bakery awning, live category filters (`All Treats`, `Cookies`, `Bento Cakes`), dynamic product cards, product detail modal, and an interactive **Brochure Order Bag**.
-  - **Notes (`/notes`):** Dashed cocoa pill header, folded-clip glass clipboard card with kawaii cookie bullets, ordering rules, and floating cookie stack.
-  - **Zxhi Fam (`/family`):** Kitchen story card + live customer reviews wall with dynamic review posting (`POST /brochure/reviews`).
-  - **Address (`/address`):** Curved top arch, 3D bakery storefront cards with one-tap address copy & maps links, Metro Manila delivery areas, `✦ SHOP NOW ✦` 2×2 channel buttons, and Quick Order Inquiry submission (`POST /brochure/inquiries`).
-- **Fully Adjustable to Device Height & Width:** Built with `100dvh`, CSS Container Queries (`container-type: size`, `cqw`, `cqh`), `ResizeObserver`, and `visualViewport` tracking so it adapts seamlessly across portrait phones, rotated compact-landscape phones, tablets, and desktop screens.
-- **SQLite Dynamic Backend:** Zero external DB setup required — runs out of the box with `database/database.sqlite` and seeded tables (`brochure_settings`, `brochure_products`, `brochure_notes`, `brochure_locations`, `brochure_reviews`, `brochure_inquiries`).
+## Features
 
-## Run Locally
+- **Pure Static HTML + CSS + JS**: No Laravel, no PHP, no database, and no build step required.
+- **Interactive Brochure Screens**:
+  - **Cover (`#cover`)**: Glossy chocolate drip banner, frosted `Welcome` pill, tactile `OPEN` button, and floating hero cookie.
+  - **Home Hub (`#hub`)**: Cookie stack + sliding frosted glass bottom sheet with 4 social buttons and 4 circular tiles (**PRICELIST**, **NOTES**, **ZXHI FAM**, **ADDRESS**).
+  - **Pricelist (`#pricelist`)**: Sliding scalloped bakery awning, live category filter chips, product detail modal, and a `localStorage`-backed **Brochure Order Bag**.
+  - **Notes (`#notes`)**: Dashed glass clipboard card with kawaii cookie bullets and ordering info.
+  - **Zxhi Fam (`#family`)**: Bakery story card + customer reviews wall with local guest note posting.
+  - **Address (`#address`)**: 3D clay storefront cards with 1-tap address copy & maps links, delivery area chips, `✦ SHOP NOW ✦` 2×2 channel links, and a **WhatsApp / Copyable Order Summary** builder.
+- **Responsive to Both Width & Height**: Uses `100dvh`, CSS Container Queries (`cqw`, `cqh`), and `ResizeObserver` to adapt seamlessly to portrait phones, short landscape phones, tablets, and desktops.
 
+## Easy Content Editing (No Build Needed)
+
+Edit [assets/js/data.js](assets/js/data.js) directly (locally or right in GitHub's web editor) to update:
+- Brand title, tagline, WhatsApp number, and minimum order text
+- Menu items, prices, descriptions, flavor notes, and product photos
+- Ordering notes, pickup addresses, delivery areas, social links, and featured reviews
+
+## Deploy to GitHub Pages
+
+1. Commit and push to `main`:
+   ```powershell
+   cd C:\jeshi\zxhi-bakes\zxhi-brochure
+   git add -A
+   git commit -m "Convert Zxhi Bakes brochure to static GitHub Pages site"
+   git push origin main
+   ```
+2. On GitHub, open **Repository Settings → Pages**:
+   - Under **Build and deployment → Source**, pick **GitHub Actions** (uses `.github/workflows/deploy-pages.yml`) **or** **Deploy from a branch** → `main` → `/ (root)`.
+3. Your live brochure will publish at `https://pactorjr.github.io/zxhi-bakes/`.
+
+## Preview Locally
+
+Open `index.html` directly in your browser, or run any static server:
 ```powershell
-cd C:\jeshi\zxhi-bakes\website
-php artisan serve --host=127.0.0.1 --port=8010
-```
-
-Then open [http://127.0.0.1:8010](http://127.0.0.1:8010) in your browser (or visit `/hub`, `/pricelist`, `/notes`, `/family`, or `/address` directly).
-
-## Rebuild Assets & Test
-
-```powershell
-cd C:\jeshi\zxhi-bakes\website
-npm run build
-php artisan test
+cd C:\jeshi\zxhi-bakes\zxhi-brochure
+npx serve .
 ```

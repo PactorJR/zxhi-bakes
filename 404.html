@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Zxhi Bakes · Redirecting…</title>
+    <script>
+        (function () {
+            var sections = ['cover', 'hub', 'pricelist', 'notes', 'family', 'address'];
+            var parts = window.location.pathname.replace(/\/+$/, '').split('/').filter(Boolean);
+            var last = (parts[parts.length - 1] || '').toLowerCase();
+            var hash = sections.indexOf(last) !== -1 ? '#' + last : '#cover';
+            var basePath =
+                window.location.hostname.endsWith('.github.io') && parts.length >= 1
+                    ? '/' + parts[0] + '/'
+                    : '/';
+            window.location.replace(basePath + hash);
+        })();
+    </script>
+</head>
+<body style="font-family: system-ui, sans-serif; background: #FFF5D2; color: #442B1D; display: grid; place-items: center; min-height: 100vh; margin: 0;">
+    <p>Opening Zxhi Bakes Brochure… <a href="./" style="color: #6E340F; font-weight: 700;">Continue</a></p>
+</body>
+</html>
