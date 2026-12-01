@@ -19,8 +19,8 @@ window.ZXHI_BROCHURE = {
         story_body:
             'Every Zxhi Bakes batch starts with real butter, rich cocoa, toasted brown sugar, and careful oven timing so every cookie stays crisp at the edge and molten in the middle. Whether it is a birthday bento cake or a box of chunky cookies, we bake each order fresh to order.',
         logo_url: './assets/images/zxhi-logo.jpg',
-        hero_cookie_url: './assets/images/hero-cookie.png',
-        cookie_stack_url: './assets/images/cookie-stack.png',
+        hero_pastry_url: './assets/images/hero-pastries.png',
+        pastry_cluster_url: './assets/images/pastry-assortment.png',
         store_icon_url: './assets/images/store-icon.jpg',
     },
 
