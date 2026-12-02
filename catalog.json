@@ -6,6 +6,7 @@
     "settings": {
         "bakeryName": "Zxhi Bakes",
         "currencySymbol": "₱",
+        "defaultMiscPercent": 10,
         "defaultMarkupPercent": 50,
         "lowStockThresholdPercent": 25
     },
@@ -169,6 +170,8 @@
             "id": "cocoa",
             "name": "Cocoa powder",
             "type": "chocolate",
+            "secondaryTypes": ["flavoring"],
+            "usages": ["flavoring", "base", "toppingDecor"],
             "brand": "JB15 Cocoa Powder",
             "supplier": "Shopee",
             "packSize": 500,
