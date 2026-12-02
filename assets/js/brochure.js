@@ -536,15 +536,32 @@
         });
 
         // =====================================================================
-        // 4A. Opening MP4 Splash Animation Controller
+        // 4A. Opening MP4 Splash Animation + Flutter _SplashLoadingBar Sync
         // =====================================================================
         const introSplash = document.getElementById('zb-intro-splash');
         const introVideo = document.getElementById('zb-intro-video');
         const introSkipBtn = document.getElementById('zb-intro-skip');
         const introProgressBar = document.getElementById('zb-intro-progress-bar');
+        const introPercentEl = document.getElementById('zb-intro-percent');
+        const introStatusEl = document.getElementById('zb-intro-status');
 
         let introDismissed = false;
         let introFailsafe = null;
+
+        const splashStatusText = (pct) => {
+            if (pct < 24) return 'Warming up the kitchen…';
+            if (pct < 55) return 'Prepping the pastry bench…';
+            if (pct < 85) return 'Opening your brochure…';
+            if (pct < 98) return 'Finishing touches…';
+            return 'Ready to bake!';
+        };
+
+        const setSplashProgress = (pct) => {
+            const clamped = Math.max(0, Math.min(100, Math.round(pct)));
+            if (introProgressBar) introProgressBar.style.width = `${clamped}%`;
+            if (introPercentEl) introPercentEl.textContent = `${clamped}%`;
+            if (introStatusEl) introStatusEl.textContent = splashStatusText(clamped);
+        };
 
         const revealInitialBrochurePage = () => {
             const initialEl = pageEls[state.currentPage] || pageEls.cover;
@@ -560,7 +577,7 @@
             if (introDismissed) return;
             introDismissed = true;
             clearTimeout(introFailsafe);
-            if (introProgressBar) introProgressBar.style.width = '100%';
+            setSplashProgress(100);
             if (introSplash) {
                 introSplash.classList.add('is-exiting');
                 setTimeout(() => {
@@ -570,7 +587,7 @@
                     } catch {
                         // Ignore pause errors
                     }
-                }, 540);
+                }, 520);
             }
             revealInitialBrochurePage();
         };
@@ -590,7 +607,7 @@
 
             introDismissed = false;
             introSplash.classList.remove('is-hidden', 'is-exiting');
-            if (introProgressBar) introProgressBar.style.width = '0%';
+            setSplashProgress(0);
 
             try {
                 introVideo.currentTime = 0;
@@ -598,9 +615,9 @@
                 const playPromise = introVideo.play();
                 if (playPromise && typeof playPromise.catch === 'function') {
                     playPromise.catch(() => {
-                        // Autoplay blocked -> gracefully reveal brochure after brief brand pause
+                        setSplashProgress(100);
                         clearTimeout(introFailsafe);
-                        introFailsafe = setTimeout(dismissIntroSplash, 1600);
+                        introFailsafe = setTimeout(dismissIntroSplash, 1400);
                     });
                 }
             } catch {
@@ -613,9 +630,9 @@
         };
 
         introVideo?.addEventListener('timeupdate', () => {
-            if (!introProgressBar || !introVideo.duration) return;
-            const pct = Math.min(100, (introVideo.currentTime / introVideo.duration) * 100);
-            introProgressBar.style.width = `${pct.toFixed(1)}%`;
+            if (!introVideo.duration) return;
+            const pct = Math.min(99, (introVideo.currentTime / introVideo.duration) * 100);
+            setSplashProgress(pct);
         });
         introVideo?.addEventListener('ended', dismissIntroSplash);
         introVideo?.addEventListener('error', dismissIntroSplash);

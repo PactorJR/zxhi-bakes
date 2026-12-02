@@ -1,45 +1,28 @@
-# Zxhi Bakes — Static Interactive Digital Brochure
+# Zhxi Bakes — Digital Bakery Brochure & Mobile App Catalog
 
-A pure static, zero-backend, zero-database interactive digital brochure for **Zxhi Bakes**, ready to deploy directly to **GitHub Pages** (`https://pactorjr.github.io/zxhi-bakes/`).
+A pure static, zero-backend interactive digital brochure for **Zhxi Bakes**, deployed on **GitHub Pages** (`https://pactorjr.github.io/zxhi-bakes/`).
 
-Built to match the **Zxhi Bakes** mobile glassmorphism theme (`Baloo 2`, `Fredoka`, `#FFF5D2`, `#FDDE36`, `#2299D1`, `#6E340F`, `#442B1D`) with choreographed animations and fluid responsiveness across every device height and width.
+Styled in the exact glassmorphism theme of the **Zxhi Bakes** Flutter mobile app (`Baloo 2`, `Fredoka`, `#FFF5D2`, `#FDDE36`, `#2299D1`, `#6E340F`, `#442B1D`, frosted `GlassCard` / `GlassPanel` / `IconTile` surfaces, and floating bottom navigation dock) while keeping the smooth interactive brochure flow (`Intro Splash → Cover → Home Hub → Pricelist / Notes / Zxhi Fam / Address`).
 
-## Features
+## Mobile App Connection (`catalog.json`)
 
-- **Pure Static HTML + CSS + JS**: No Laravel, no PHP, no database, and no build step required.
-- **Interactive Brochure Screens**:
-  - **Cover (`#cover`)**: Glossy chocolate drip banner, frosted `Welcome` pill, tactile `OPEN` button, and floating hero cookie.
-  - **Home Hub (`#hub`)**: Cookie stack + sliding frosted glass bottom sheet with 4 social buttons and 4 circular tiles (**PRICELIST**, **NOTES**, **ZXHI FAM**, **ADDRESS**).
-  - **Pricelist (`#pricelist`)**: Sliding scalloped bakery awning, live category filter chips, product detail modal, and a `localStorage`-backed **Brochure Order Bag**.
-  - **Notes (`#notes`)**: Dashed glass clipboard card with kawaii cookie bullets and ordering info.
-  - **Zxhi Fam (`#family`)**: Bakery story card + customer reviews wall with local guest note posting.
-  - **Address (`#address`)**: 3D clay storefront cards with 1-tap address copy & maps links, delivery area chips, `✦ SHOP NOW ✦` 2×2 channel links, and a **WhatsApp / Copyable Order Summary** builder.
-- **Responsive to Both Width & Height**: Uses `100dvh`, CSS Container Queries (`cqw`, `cqh`), and `ResizeObserver` to adapt seamlessly to portrait phones, short landscape phones, tablets, and desktops.
+This static brochure site is the **sole web connection** to the Zxhi Bakes Flutter mobile app (no separate admin backend or database required):
 
-## Easy Content Editing (No Build Needed)
+- **`catalog.json`** (served at `https://pactorjr.github.io/zxhi-bakes/catalog.json`) publishes pantry ingredients, saved brands, suppliers, Metro Manila delivery locations, costing presets, and starter recipes.
+- In the Flutter mobile app, open **Import / Export → Zxhi Brochure Sync** and tap **Sync from Brochure** to pull updates directly into the local Sembast database without touching your mobile sales.
 
-Edit [assets/js/data.js](assets/js/data.js) directly (locally or right in GitHub's web editor) to update:
-- Brand title, tagline, WhatsApp number, and minimum order text
-- Menu items, prices, descriptions, flavor notes, and product photos
-- Ordering notes, pickup addresses, delivery areas, social links, and featured reviews
+## Easy Content Editing
+
+- **Brochure menu, notes, pickup addresses, socials & featured reviews:** edit [assets/js/data.js](assets/js/data.js).
+- **Mobile app synced prices, recipes & costing presets:** edit [catalog.json](catalog.json) (increment `catalogVersion` when updating).
 
 ## Deploy to GitHub Pages
 
-1. Commit and push to `main`:
-   ```powershell
-   cd C:\jeshi\zxhi-bakes\zxhi-brochure
-   git add -A
-   git commit -m "Convert Zxhi Bakes brochure to static GitHub Pages site"
-   git push origin main
-   ```
-2. On GitHub, open **Repository Settings → Pages**:
-   - Under **Build and deployment → Source**, pick **GitHub Actions** (uses `.github/workflows/deploy-pages.yml`) **or** **Deploy from a branch** → `main` → `/ (root)`.
-3. Your live brochure will publish at `https://pactorjr.github.io/zxhi-bakes/`.
-
-## Preview Locally
-
-Open `index.html` directly in your browser, or run any static server:
 ```powershell
 cd C:\jeshi\zxhi-bakes\zxhi-brochure
-npx serve .
+git add -A
+git commit -m "Align brochure strictly with Zxhi Bakes mobile theme and add app catalog.json"
+git push origin main
 ```
+
+Your brochure publishes at `https://pactorjr.github.io/zxhi-bakes/` and the mobile app catalog feed publishes at `https://pactorjr.github.io/zxhi-bakes/catalog.json`.
